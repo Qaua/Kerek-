@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="kk" translate="no">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#07080d"/>
+<title>Мөнгөний Дэвтэр</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0d0d14;color:#f1f5f9;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+input,button{font-family:inherit;outline:none}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+#app{min-height:100vh}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:#0d0d14}
+.card{background:rgba(255,255,255,.05);border-radius:16px;border:1px solid rgba(255,255,255,.08);padding:16px}
+.inp{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:11px 14px;color:#f1f5f9;font-size:14px}
+.btn{padding:12px 16px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;width:100%;color:#fff}
+.btn-acc{background:#6366f1}
+.btn-ok{background:#22c55e}
+.btn-warn{background:#d97706}
+.btn-red{background:#991b1b}
+.tabs{display:flex;gap:3px;padding:7px 10px;overflow-x:auto;background:rgba(0,0,0,.3);border-bottom:1px solid rgba(255,255,255,.08)}
+.tab{padding:7px 10px;border-radius:20px;border:none;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;background:rgba(255,255,255,.07);color:rgba(255,255,255,.5)}
+.tab.active{background:#6366f1;color:#fff}
+.header{background:rgba(0,0,0,.6);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.pill{display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,.45);background:rgba(255,255,255,.06);padding:3px 7px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.pill.on{border-color:#6366f1;background:rgba(99,102,241,.15);color:#a5b4fc}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.muted{color:rgba(255,255,255,.45);font-size:11px}
+.err-box{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:9px 12px;font-size:12px;color:#fca5a5;margin-bottom:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.bar-wrap{display:flex;align-items:flex-end;gap:3px;height:100px;margin:8px 0}
+.bar-item{flex:1;border-radius:4px 4px 0 0;min-height:4px;position:relative}
+.bar-label{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:rgba(255,255,255,.4);white-space:nowrap}
+
+:root{--gold:#C8A96B;--gold2:#b8923a;--bg:#07080d;--card:#0f111a}
+body{background:radial-gradient(1200px 500px at 50% -10%,rgba(200,169,107,.10),transparent),#07080d}
+.screen{background:transparent}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.07);border-radius:18px;animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn-acc{background:linear-gradient(135deg,#C8A96B,#b8923a);color:#1a1405}
+.tab.active{background:linear-gradient(135deg,#C8A96B,#b8923a);color:#1a1405}
+.pill.on{border-color:var(--gold);background:rgba(200,169,107,.14);color:var(--gold)}
+.header{background:rgba(7,8,13,.75)}
+.hero{background:linear-gradient(135deg,#f0d98a,#c9a24a 55%,#8f6b22);color:#17120a;border-radius:22px;padding:18px 18px 8px;overflow:hidden;box-shadow:0 12px 40px rgba(200,169,107,.18);animation:up .5s ease both}
+.hero .k{font-size:10px;letter-spacing:2px;font-weight:800;opacity:.7}
+.hero .v{font-size:32px;font-weight:900;letter-spacing:-1px;margin:2px 0}
+.hero .d{font-size:11px;font-weight:700}
+.goal-bar{height:7px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:5px 0 3px}
+.goal-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#C8A96B,#22c55e)}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:150;gap:0;justify-content:space-around;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(10,11,17,.9);backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.08);border-bottom:0}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;background:none;font-size:9px;font-weight:600;color:rgba(255,255,255,.45)}
+.tab .ti{font-size:19px;filter:grayscale(.4)}
+.tab.active{background:rgba(200,169,107,.14);color:#C8A96B}.tab.active .ti{filter:none}
+.big{font-size:28px;font-weight:900;letter-spacing:-.5px;padding:13px 14px;text-align:left}
+.chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.chip{padding:7px 11px;border-radius:20px;background:rgba(200,169,107,.1);border:1px solid rgba(200,169,107,.25);color:#C8A96B;font-size:11px;font-weight:700;cursor:pointer}
+.chip.x{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#fca5a5}
+.insight{background:rgba(200,169,107,.08);border:1px solid rgba(200,169,107,.2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.65;margin-top:10px}
+.pl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.pl.t{font-weight:900;font-size:14px;border-bottom:0}
+.hero.neg{background:linear-gradient(135deg,#f7b4b4,#e0605c 55%,#8c2b2b);color:#2a0a0a}
+.xbtn{background:none;border:none;color:rgba(255,255,255,.35);font-size:15px;cursor:pointer;padding:4px 8px}
+.g2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+
+body{background:#0B0D12}
+.card{background:#151923;border:1px solid rgba(255,255,255,.06)}
+.btn-acc{background:#F5F5F5;color:#0B0D12}
+.tab.active{background:rgba(255,255,255,.08);color:#F5F5F5}
+.chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#F5F5F5}
+.chip.x{background:rgba(240,107,114,.1);border-color:rgba(240,107,114,.3);color:#F06B72}
+.goal-bar i{background:#39C98A}
+.hero{background:linear-gradient(135deg,#D9BE86,#C8A96B 55%,#8f7440)}
+.insight{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);white-space:pre-line}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{padding:12px 2px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#151923;color:#F5F5F5;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.qa b{font-size:18px;color:#C8A96B}
+
+input[type=date]{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left;min-height:46px}
+.hero{cursor:pointer}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 34px rgba(0,0,0,.35)}
+.hero{position:relative;box-shadow:0 18px 50px rgba(200,169,107,.22)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
+.hero .v{font-variant-numeric:tabular-nums}
+button{transition:transform .12s ease,opacity .2s}button:active{transform:scale(.96)}
+.row{padding:11px 0}
+.tabs{box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════════════════════════════════════════════
+// PRO КОДТАР — 27 код
+// ═══════════════════════════════════════════════════════
+var PRO_CODES = [
+  "PRO-2847","PRO-3K9X","PRO-7M4Z","PRO-9B2W","PRO-4T8R",
+  "PRO-6N5V","PRO-1Q7F","PRO-8C3D","PRO-5H2J","PRO-2X9L",
+  "PRO-7G4S","PRO-3P8K","PRO-9W1M","PRO-4Y6B","PRO-6R3T",
+  "PRO-1Z8N","PRO-8V5Q","PRO-5F2H","PRO-3E7C","PRO-9U4W",
+  "PRO-K7M2","PRO-X4N8","PRO-B9R3","PRO-T5W6","PRO-H2D4",
+  "PRO-Q8J1","PRO-L3S7"
+];
+
+// ═══════════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════════
+function getUsers(){try{return JSON.parse(localStorage.getItem("ad_u")||"{}")}catch{return{}}}
+function saveUsers(d){localStorage.setItem("ad_u",JSON.stringify(d))}
+function getUserData(uid){try{return JSON.parse(localStorage.getItem("ad_d_"+uid)||"null")}catch{return null}}
+function saveUserData(uid,d){localStorage.setItem("ad_d_"+uid,JSON.stringify(d))}
+
+// ═══════════════════════════════════════════════════════
+// SHA256 хэш
+// ═══════════════════════════════════════════════════════
+async function sha256(txt){
+  try{
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+  }catch(e){
+    var h=0;
+    for(var i=0;i<txt.length;i++) h=(Math.imul(31,h)+txt.charCodeAt(i))|0;
+    return Math.abs(h).toString(16).padStart(8,"0");
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// PRO
+// ═══════════════════════════════════════════════════════
+function deviceId(){
+  try{
+    var r=[navigator.userAgent,screen.width,screen.height].join("|");
+    var h=5381;for(var i=0;i<r.length;i++) h=((h<<5)+h)^r.charCodeAt(i);
+    return Math.abs(h>>>0).toString(36).toUpperCase();
+  }catch{return"DEV"}
+}
+function checkProCode(code,uid){
+  try{
+    var db=JSON.parse(localStorage.getItem("ad_pro")||"{}");
+    var c=code.trim().toUpperCase(), dev=deviceId();
+    if(PRO_CODES.indexOf(c)<0) return{ok:false,err:"Код буруу / Код қате"};
+    if(db[c] && db[c]!==uid+":"+dev) return{ok:false,err:"Өөр хэрэглэгч ашигладаг / Басқа пайдаланушы"};
+    db[c]=uid+":"+dev; localStorage.setItem("ad_pro",JSON.stringify(db));
+    return{ok:true};
+  }catch(e){return{ok:false,err:"Алдаа"}}
+}
+function isProActive(uid){
+  try{
+    var db=JSON.parse(localStorage.getItem("ad_pro")||"{}"), dev=deviceId();
+    return PRO_CODES.some(function(k){return db[k]===uid+":"+dev});
+  }catch{return false}
+}
+
+// ═══════════════════════════════════════════════════════
+// КАТЕГОРИЯЛАР
+// ═══════════════════════════════════════════════════════
+var CATS=[
+  {id:"food",      mn:"🍔 Хоол",        kz:"🍔 Тамақ",     col:"#ef4444",needs:true},
+  {id:"transport", mn:"🚗 Тээвэр",       kz:"🚗 Көлік",     col:"#f97316",needs:true},
+  {id:"housing",   mn:"🏠 Орон сууц",    kz:"🏠 Үй",        col:"#3b82f6",needs:true},
+  {id:"health",    mn:"💊 Эрүүл мэнд",   kz:"💊 Денсаулық", col:"#10b981",needs:true},
+  {id:"education", mn:"📚 Боловсрол",    kz:"📚 Білім",      col:"#06b6d4",needs:true},
+  {id:"entertain", mn:"🎮 Зугаа",        kz:"🎮 Ойын",       col:"#8b5cf6",wants:true},
+  {id:"clothes",   mn:"👕 Хувцас",       kz:"👕 Киім",       col:"#ec4899",wants:true},
+  {id:"cafe",      mn:"☕ Кафе",          kz:"☕ Кафе",       col:"#d97706",wants:true},
+  {id:"phone",     mn:"📱 Утас/Net",     kz:"📱 Байланыс",  col:"#6366f1",wants:true},
+  {id:"savings",   mn:"💎 Хадгаламж",    kz:"💎 Жинақ",     col:"#f59e0b",saving:true},
+  {id:"invest",    mn:"📈 Хөрөнгө",      kz:"📈 Инвестиция",col:"#84cc16",saving:true},
+  {id:"fee",       mn:"🏦 Хураамж",      kz:"🏦 Комиссия",  col:"#94a3b8"},
+  {id:"transfer",  mn:"💸 Шилжүүлэг",   kz:"💸 Аударым",   col:"#a78bfa"},
+  {id:"other",     mn:"📦 Бусад",        kz:"📦 Басқа",     col:"#64748b"},
+];
+function catName(c,lg){return c[lg]||c.mn}
+
+// ═══════════════════════════════════════════════════════
+// МАТЕМАТИКА ENGINE
+// ═══════════════════════════════════════════════════════
+function calcMetrics(income,exps){
+  var spent=0,saved=0,needs=0,wants=0;
+  exps.forEach(function(e){
+    if(e.isInc) return;
+    var cat=CATS.find(function(c){return c.id===e.cat});
+    if(cat && cat.saving) saved+=e.amt;
+    else spent+=e.amt;
+    if(cat && cat.needs) needs+=e.amt;
+    if(cat && cat.wants) wants+=e.amt;
+  });
+  var i50=income*.5,i30=income*.3,i20=income*.2;
+  var s50=needs<=i50?100:Math.max(0,Math.round(100-(needs-i50)/i50*100));
+  var s30=wants<=i30?100:Math.max(0,Math.round(100-(wants-i30)/i30*100));
+  var s20=saved>=i20?100:(income>0?Math.round(saved/i20*100):0);
+  var health=Math.round((s50+s30+s20)/3);
+  var perDay=Math.round(spent/(DAYS>0?DAYS:30));
+  var perWeek=perDay*7;
+  var emgTarget=spent*6;
+  var monthsToEmg=saved>0?Math.ceil(emgTarget/saved):null;
+  var r=0.08/12;
+  var forecasts=[5,10,15,20,30].map(function(y){
+    var n=y*12;
+    var fv=saved>0?Math.round(saved*((Math.pow(1+r,n)-1)/r)):0;
+    return{y:y,fv:fv};
+  });
+  return{spent:spent,saved:saved,needs:needs,wants:wants,
+    i50:i50,i30:i30,i20:i20,s50:s50,s30:s30,s20:s20,health:health,
+    perDay:perDay,perWeek:perWeek,emgTarget:emgTarget,monthsToEmg:monthsToEmg,
+    forecasts:forecasts,balance:income-spent-saved};
+}
+
+function genAdvice(m,income,lg){
+  var mn=lg==="mn"; var adv=[];
+  if(m.health>=80) adv.push({ic:"🏆",type:"success",
+    title:mn?"Гайхалтай санхүүгийн байдал!":"Тамаша қаржылық жағдай!",
+    text:mn?"Оноо "+m.health+"/100. 50/30/20 дүрмийг сайн мөрдөж байна.":"Ұпай "+m.health+"/100. 50/30/20 ережесін жақсы сақтап отырсыз."});
+  else if(m.health<50) adv.push({ic:"🚨",type:"danger",
+    title:mn?"Яаралтай анхаарал шаардлагатай":"Шұғыл назар аудару керек",
+    text:mn?"Оноо "+m.health+"/100. Зардлыг 80%-иас доош бууруулах хэрэгтэй.":"Ұпай "+m.health+"/100. Шығысты 80%-дан төмен түсіру керек."});
+  if(income>0 && m.saved/income<0.1) adv.push({ic:"💎",type:"warning",
+    title:mn?"Хадгаламж хэт бага":"Жинақ тым аз",
+    text:mn?"Зорилго: "+Math.round(income*.2).toLocaleString()+"₮/сар (20%). Одоо: "+m.saved.toLocaleString()+"₮":"Мақсат: "+Math.round(income*.2).toLocaleString()+"₮/ай (20%). Қазір: "+m.saved.toLocaleString()+"₮"});
+  else if(income>0 && m.saved/income>=0.2){
+    var f30=m.forecasts.find(function(f){return f.y===30});
+    adv.push({ic:"💰",type:"success",
+      title:mn?"Хадгаламж маш сайн!":"Жинақ өте жақсы!",
+      text:mn?"30 жилд "+(f30?f30.fv.toLocaleString():0)+"₮ болно (8% хүүгээр).":"30 жылда "+(f30?f30.fv.toLocaleString():0)+"₮ болады (8% пайызбен)."});
+  }
+  if(m.monthsToEmg) adv.push({ic:"🛡",type:"info",
+    title:mn?"Яаралтай сангийн тооцоо":"Апат қоры есебі",
+    text:mn?"Зорилго: "+m.emgTarget.toLocaleString()+"₮. "+m.monthsToEmg+" сарын дараа хүрнэ.":"Мақсат: "+m.emgTarget.toLocaleString()+"₮. "+m.monthsToEmg+" айдан кейін жетеді."});
+  if(m.needs>m.i50) adv.push({ic:"🏠",type:"warning",
+    title:mn?"Хэрэгцээний зардал их":"Қажеттілік шығысы артық",
+    text:mn?m.needs.toLocaleString()+"₮ ("+Math.round(m.needs/Math.max(income,1)*100)+"%). Зорилго 50%-иас доош.":m.needs.toLocaleString()+"₮ ("+Math.round(m.needs/Math.max(income,1)*100)+"%). Мақсат 50%-дан төмен."});
+  if(m.balance<0) adv.push({ic:"🚫",type:"danger",
+    title:mn?"Зарлага орлогоос их!":"Шығыс кірістен артық!",
+    text:mn?Math.abs(m.balance).toLocaleString()+"₮ дутагдалтай.":Math.abs(m.balance).toLocaleString()+"₮ тапшылық бар."});
+  if(m.saved>0){
+    var f5=m.forecasts.find(function(f){return f.y===5});
+    var f10=m.forecasts.find(function(f){return f.y===10});
+    adv.push({ic:"📈",type:"info",
+      title:mn?"Хөрөнгө оруулалтын боломж":"Инвестиция мүмкіндігі",
+      text:mn?"8% хүүгээр: 5 жилд→"+(f5?f5.fv.toLocaleString():0)+"₮, 10 жилд→"+(f10?f10.fv.toLocaleString():0)+"₮":"8% пайызбен: 5 жылда→"+(f5?f5.fv.toLocaleString():0)+"₮, 10 жылда→"+(f10?f10.fv.toLocaleString():0)+"₮"});
+  }
+  return adv.slice(0,6);
+}
+
+// ═══════════════════════════════════════════════════════
+// БАНК PARSER
+// ═══════════════════════════════════════════════════════
+var COL_H={
+  date:["огноо","гүйлгээний огноо","date","он сар өдөр"],
+  credit:["кредит гүйлгээ","кредит","орлого","credit","нэмэгдэл"],
+  debit:["дебит гүйлгээ","дебит","зарлага","debit","хасагдал"],
+  desc:["гүйлгээний утга","утга","description","тайлбар"]
+};
+function detectCols(row){
+  var m={};
+  (row||[]).forEach(function(c,i){
+    var v=String(c||"").toLowerCase().trim();
+    Object.keys(COL_H).forEach(function(k){
+      if(!m[k] && COL_H[k].some(function(h){return v.indexOf(h)>=0})) m[k]=i;
+    });
+  });
+  return m;
+}
+function parseBank(data){
+  var hdr=-1,cols={};
+  for(var i=0;i<Math.min(data.length,20);i++){
+    var m=detectCols(data[i]);
+    if(Object.keys(m).length>=3){hdr=i;cols=m;break;}
+  }
+  if(hdr<0) return null;
+  var owner="",period="";
+  for(var i=0;i<hdr;i++){
+    (data[i]||[]).forEach(function(c,j){
+      var v=String(c||"").toLowerCase();
+      if(v.indexOf("хэрэглэгч")>=0){var n=data[i][j+3]||data[i][j+2]||data[i][j+1];if(n)owner=String(n).trim();}
+      if(v.indexOf("интервал")>=0){var n=data[i][j+3]||data[i][j+2]||data[i][j+1];if(n)period=String(n).trim();}
+    });
+  }
+  var txs=[],totC=0,totD=0;
+  for(var i=hdr+1;i<data.length;i++){
+    var row=data[i];
+    if(!row||row.every(function(c){return!c})) continue;
+    if(String(row[0]||"").toLowerCase().indexOf("нийт")>=0) continue;
+    var pn=function(v){return Math.abs(parseFloat(String(v||"0").replace(/[^\d.-]/g,""))||0)};
+    var cr=cols.credit!==undefined?pn(row[cols.credit]):0;
+    var db=cols.debit!==undefined?pn(row[cols.debit]):0;
+    var desc=cols.desc!==undefined?String(row[cols.desc]||"").trim():"";
+    var date="";
+    if(cols.date!==undefined && row[cols.date]){
+      var d=row[cols.date];
+      date=d instanceof Date?d.toISOString().slice(0,10):String(d).slice(0,10);
+    }
+    if(cr>0||db>0){totC+=cr;totD+=db;txs.push({date:date,cr:cr,db:db,desc:desc,id:i});}
+  }
+  return{owner:owner,period:period,totC:totC,totD:totD,net:totC-totD,txs:txs};
+}
+function ruleKey(d){return String(d||"").toLowerCase().replace(/[0-9№#*._\-\/\\:;,()]+/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,2).join(" ")}
+function autoCat(d){
+  var v=(d||"").toLowerCase();var _k=ruleKey(d);if(typeof S!=="undefined"&&S.rules&&_k&&S.rules[_k])return S.rules[_k];
+  if(v.indexOf("хураамж")>=0||v.indexOf("fee")>=0) return"fee";
+  if(v.indexOf("шилжүүлэг")>=0) return"transfer";
+  if(v.indexOf("хоол")>=0||v.indexOf("ресторан")>=0||v.indexOf("кафе")>=0) return"food";
+  if(v.indexOf("такси")>=0||v.indexOf("тээвэр")>=0) return"transport";
+  if(v.indexOf("эмнэлэг")>=0) return"health";
+  if(v.indexOf("хадгаламж")>=0||v.indexOf("депозит")>=0) return"savings";
+  if(/дэлгүүр|супермаркет|market|маркет|хүнс|мах|талх|ногоо|продукт|азык/.test(v))return"food";
+  if(/бензин|шатахуун|түлш|жолоо|авто|унаа|petro|shunkhlai/.test(v))return"transport";
+  if(/mobicom|unitel|skytel|gmobile|утас|дата|интернэт|internet|байланыс/.test(v))return"phone";
+  if(/түрээс|цахилгаан|дулаан|ус сувг|ипотек|орон сууц|жил|коммун/.test(v))return"housing";
+  if(/сургууль|хичээл|курс|сургалт|их сургууль|боловсрол/.test(v))return"education";
+  if(/эмийн|эм |эрүүл|эмч/.test(v))return"health";
+  if(/кино|тоглоом|spotify|netflix|youtube|зугаа/.test(v))return"entertain";
+  if(/хувцас|гутал|дэлгүүр.*хувц/.test(v))return"clothes";
+  if(/кофе|coffee|cafe/.test(v))return"cafe";
+  return"other";
+}
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+var TODAY=new Date().toISOString().slice(0,10);
+var THIS_MONTH=TODAY.slice(0,7);
+function fmt(n){return S.priv?"•••• ₮":(n||0).toLocaleString()+" ₮"}
+function fmtS(n){if(S.priv)return"••••";return n>=1e6?(n/1e6).toFixed(1)+"сая":n>=1000?(n/1000).toFixed(0)+"к":String(Math.round(n||0))}
+function hCol(s){return s>=75?"#22c55e":s>=50?"#f59e0b":"#ef4444"}
+function hLbl(s,lg){return s>=75?(lg==="mn"?"Маш сайн ✅":"Өте жақсы ✅"):s>=50?(lg==="mn"?"Дундаж ⚠️":"Орташа ⚠️"):(lg==="mn"?"Сайжруулах 🔴":"Жақсарту 🔴")}
+var ADVCOL={success:"#22c55e",warning:"#f59e0b",danger:"#ef4444",info:"#6366f1"};
+
+var DEMO=[
+  {id:1,desc:"Хоол хүнс",       amt:85000, cat:"food",     date:THIS_MONTH+"-05",isInc:false},
+  {id:2,desc:"Автобус, такси",   amt:35000, cat:"transport",date:THIS_MONTH+"-06",isInc:false},
+  {id:3,desc:"Орон суцны түрээс",amt:350000,cat:"housing",  date:THIS_MONTH+"-01",isInc:false},
+  {id:4,desc:"Эрүүл мэнд",       amt:25000, cat:"health",   date:THIS_MONTH+"-08",isInc:false},
+  {id:5,desc:"Зугаа цэнгэл",     amt:45000, cat:"entertain",date:THIS_MONTH+"-10",isInc:false},
+  {id:6,desc:"Хадгаламж",        amt:150000,cat:"savings",  date:THIS_MONTH+"-01",isInc:false},
+  {id:7,desc:"Банкны хураамж",   amt:5000,  cat:"fee",      date:THIS_MONTH+"-15",isInc:false},
+  {id:8,desc:"Хувцас",           amt:60000, cat:"clothes",  date:THIS_MONTH+"-12",isInc:false},
+];
+
+var TIPS_MN=[
+  ["50/30/20 дүрэм","Орлогын 50% хэрэгцээ, 30% хүсэл, 20% хадгаламж — дэлхийн алтан стандарт."],
+  ["Жижиг зардал","Өдөр бүр нэг кофе = сард 27,000₮ = жилд 324,000₮. Жижиг зардлуудыг хянаарай."],
+  ["Яаралтай сан","3-6 сарын зарлагатай яаралтай сан байлгах нь ямар ч эрсдэлийг даван туулахад тусална."],
+  ["Автомат хадгаламж","Цалин авсан даруй хадгаламждаа шилжүүл. «Өөртөө эхлэж төл» — Р.Кийосаки."],
+  ["Банкны хураамж","Ухаалаг банкны гүйлгээний хураамжийг хянаарай. Жилд мэдэгдэхүйц дүн хуримтлагдана."],
+  ["Зээлийн карт","Зээлийн картыг бүрэн төлөөрэй. 20-25% хүүтэй зээл хамгийн үнэтэй мөнгө."],
+  ["24 цагийн дүрэм","Том худалдан авалтын өмнө 24 цаг хүлээ. 80% тохиолдолд хүсэл өөрөө арилна."],
+  ["Хөрөнгө оруулалт","Орлогын 10% жил бүр хөрөнгө оруулбал 30 жилд 8% хүүгээр 10 дахин өснө."],
+  ["Захиалга шалгах","Сар бүр ашиглагдаагүй захиалгуудаа шалгаарай. Дундаж хүн 3-4 буруу захиалгад мөнгө алддаг."],
+  ["Хоол хүнс","Жагсаалтгүй дэлгүүр орвол 35% илүү зарцуулна. Өлсөж байхдаа битгий яв."],
+];
+var TIPS_KZ=[
+  ["50/30/20 ережесі","Кірістің 50% — қажеттілік, 30% — тілек, 20% — жинақ. Бұл әлемдік алтын стандарт."],
+  ["Ұсақ шығын","Күнде 1 кофе = айына 9,000₮ = жылына 108,000₮. Ұсақ шығынды бақылау маңызды."],
+  ["Апат қоры","3-6 айлық шығын мөлшерінде апат қоры болуы кез келген тәуекелді жеңуге көмектеседі."],
+  ["Автожинақ","Жалақы түскен күні бірден жинаққа аударыңыз. «Өзіңізге алдымен төлеңіз» — Р.Кийосаки."],
+  ["Банк комиссиясы","Банк комиссияларын бақылаңыз. Жылдық жиынтық үлкен соманы құрайды."],
+  ["Несие картасы","Несие картасын толық төлеңіз. 20-25% пайыздық зайым — ең қымбат ақша."],
+  ["24 сағат ережесі","Үлкен сатып алу алдында 24 сағат күтіңіз. 80% жағдайда тілек өзі өтеді."],
+  ["Инвестиция","Кірістің 10% жыл сайын инвестицияласаңыз, 30 жылда 8%-пен 10x өседі."],
+  ["Жазылымдар","Ай сайын пайдаланылмаған жазылымдарды тексеріңіз. Орта есеп 3-4 бос жазылым бар."],
+  ["Азық-түлік","Тізімсіз дүкенге барсаңыз 35% артық жұмсайсыз. Аш қарынмен бармаңыз."],
+];
+
+// ═══════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════
+var S={
+  lg:"mn", scr:"welcome",
+  aMode:"login", aName:"", aPin:"", aPin2:"", aErr:"", aBusy:false,
+  user:null,
+  tab:"dash",
+  proOn:false, showPro:false, proCode:"", proErr:"",
+  income:1200000,
+  exps:DEMO.map(function(e){return Object.assign({},e)}),
+  form:{desc:"",amt:"",cat:"food",date:TODAY},
+  hFlt:THIS_MONTH,
+  bank:null, bankLoad:false, bankErr:"",
+  advice:[], advShown:false,
+  showXlsx:false,priv:(function(){try{return!!localStorage.getItem("ad_priv")}catch(e){return false}})(),assets:[],debts:[],limits:{},nwh:{},month:null,rules:{},herd:{ev:[]},inv:[],rreq:.2,
+  goals:[],
+  biz:{sales:[],fixed:0,taxRate:10,taxBase:"profit"},bf:{n:"",q:"",p:"",c:""},
+};
+
+function setState(patch){
+  Object.assign(S,patch);
+  render();
+}
+
+function persist(){
+  if(!S.user)return;
+  try{
+    var a=S.assets.reduce(function(t,x){return t+x.v},0),d=S.debts.reduce(function(t,x){return t+x.v},0);
+    if(S.assets.length||S.debts.length)S.nwh[THIS_MONTH]=a-d;
+    saveUserData(S.user.uid,{exps:S.exps,income:S.income,goals:S.goals,biz:S.biz,assets:S.assets,debts:S.debts,limits:S.limits,nwh:S.nwh,rules:S.rules,herd:S.herd,inv:S.inv,rreq:S.rreq,ts:Date.now()});
+  }catch(e){if(!window.__se){window.__se=1;alert("⚠️ Браузер деректі сақтай алмады (жеке режим немесе орын жоқ). «💾 Көшірме» жүктеп алыңыз.")}}
+}
+function userState(uid,u){
+  var d=getUserData(uid)||{};try{localStorage.setItem("ad_sess",uid)}catch(e){}
+  return{user:{name:u.name,uid:uid},exps:d.exps||[],income:d.income||0,assets:d.assets||[],debts:d.debts||[],limits:d.limits||{},nwh:d.nwh||{},rules:d.rules||{},herd:d.herd||{ev:[]},inv:d.inv||[],rreq:d.rreq||.2,month:null,
+    goals:(d.goals||[]).filter(function(x){return!/\/ (Home|Trip|Emergency)$/.test(x.n)}),biz:d.biz||{sales:[],fixed:0,taxRate:10,taxBase:"profit"},proOn:isProActive(uid),aBusy:false};
+}
+var MO,DAYS=30,EM=[],INC=0;
+function incomeFor(mo){var t=0;S.exps.forEach(function(e){if(e.isInc&&(e.date||"").slice(0,7)===mo)t+=e.amt});return t>0?t:S.income}
+function hasInc(mo){return S.exps.some(function(e){return e.isInc&&(e.date||"").slice(0,7)===mo})}
+function shiftMo(mo,d){var dt=new Date(+mo.slice(0,4),+mo.slice(5,7)-1+d,1);return dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)}
+function monthly(n,end){var o=[];for(var i=n-1;i>=0;i--){var mo=shiftMo(end,-i),ex=0,sv=0,has=false;
+  S.exps.forEach(function(e){if((e.date||"").slice(0,7)!==mo)return;has=true;if(e.isInc)return;var c=CATS.find(function(x){return x.id===e.cat});if(c&&c.saving)sv+=e.amt;else ex+=e.amt});
+  o.push({mo:mo,has:has,inc:has?incomeFor(mo):0,exp:ex,sav:sv})}return o}
+function actInc(mo){var t=0;S.exps.forEach(function(e){if(e.isInc&&(e.date||"").slice(0,7)===mo)t+=e.amt});return t}
+function catSheet(e){
+  if(e.isInc)return;var k=ruleKey(e.desc),n=k?S.exps.filter(function(x){return!x.isInc&&ruleKey(x.desc)===k}).length:1;
+  sheet(e.desc,[{k:"c",sel:CATS.map(function(c){return[c.id,catName(c,S.lg)]}),val:e.cat,label:T("Ангилал · ","Санат · ")+n+T(" ижил бичлэгт хамаарна"," ұқсас жазбаға қолданылады")}],function(o){
+    if(k){S.rules[k]=o.c;S.exps.forEach(function(x){if(!x.isInc&&ruleKey(x.desc)===k)x.cat=o.c})}else e.cat=o.c;persist();render()})}
+function autoRun(){var ch=0;S.exps.forEach(function(x){if(x.isInc||x.cat!=="other")return;var c=autoCat(x.desc);if(c!=="other"){x.cat=c;ch++}});persist();render();alert(T("Ангилагдсан: ","Санатталды: ")+ch)}
+function waRemind(x){var a=Number(x.a).toLocaleString()+" ₮";var msg=T("Сайн байна уу, "+x.w+"! "+a+" өрийн хугацаа"+(x.due?" ("+x.due+")":"")+" болсон байна. Төлөх боломжтой юу? Баярлалаа.","Сәлем, "+x.w+"! "+a+" қарызыңыздың мерзімі"+(x.due?" ("+x.due+")":"")+" келді. Төлей аласыз ба? Рақмет.");
+  window.open("https://wa.me/"+String(x.ph||"").replace(/\D/g,"")+"?text="+encodeURIComponent(msg),"_blank")}
+function incSheet(){sheet(T("Сарын орлого","Ай сайынғы табыс"),[{k:"i",num:1,label:"₮",val:S.income}],function(o){S.income=o.i;persist();render()})}
+function quickAdd(kind,cat){
+  var inc=kind==="inc",sav=kind==="sav";
+  var cs=CATS.filter(function(c){return sav?!!c.saving:!c.saving});
+  var f=[{k:"a",num:1,label:"₮",val:""}];
+  if(!inc)f.push({k:"c",sel:cs.map(function(c){return[c.id,catName(c,S.lg)]}),val:cat||(cs[0]&&cs[0].id),label:T("Ангилал","Санат")});
+  f.push({k:"n",label:T("Тайлбар (заавал биш)","Сипаттама (міндетті емес)"),val:""},{k:"d",date:1,label:T("Огноо","Күні"),val:TODAY});
+  sheet(inc?"💵 "+T("Орлого","Кіріс"):(sav?"💎 "+T("Хадгаламж","Жинақ"):"📤 "+T("Зарлага","Шығыс")),f,function(o){
+    if(!(o.a>0))return;var c=CATS.find(function(x){return x.id===o.c});
+    var d=o.d||TODAY;S.exps.push({id:Date.now(),desc:o.n||(inc?T("Орлого","Кіріс"):catName(c,S.lg)),amt:o.a,cat:inc?"other":o.c,date:d,isInc:inc});
+    S.month=d.slice(0,7);persist();render()})}
+function showText(title,text){
+  var bg=el("div",{className:"modal-bg",style:{alignItems:"flex-end",padding:"0"}}),pre=el("div",{style:{whiteSpace:"pre-wrap",fontSize:"13px",lineHeight:"1.7",maxHeight:"60vh",overflowY:"auto"}},text);
+  var close=function(){if(bg.parentNode)document.body.removeChild(bg)};bg.addEventListener("pointerdown",function(e){if(e.target===bg)close()});
+  bg.appendChild(card([el("div",{style:{fontSize:"15px",fontWeight:"800",marginBottom:"10px"}},title),pre,btn(T("Хаах","Жабу"),"",close,{marginTop:"12px",background:"rgba(255,255,255,.08)"})],{width:"100%",maxWidth:"480px",borderRadius:"22px 22px 0 0",paddingBottom:"calc(18px + env(safe-area-inset-bottom))"}));
+  document.body.appendChild(bg);return{set:function(t){pre.textContent=t}}}
+function aiContext(){
+  var m=calcMetrics(INC,EM),cats=CATS.filter(function(c){return!c.saving}).map(function(c){return{c:catName(c,S.lg),v:EM.filter(function(e){return e.cat===c.id&&!e.isInc}).reduce(function(a,e){return a+e.amt},0)}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}).slice(0,8);
+  var H=herdSum(new Date().getFullYear());
+  return{month:MO,income:INC,spent:m.spent,saved:m.saved,balance:m.balance,perDay:m.perDay,categories:cats,limits:S.limits,
+    assets:S.assets.map(function(x){return{n:x.n,v:x.v}}),debts:S.debts.map(function(x){return{n:x.n,v:x.v,rate:x.r}}),goals:S.goals.map(function(g){return{n:g.n,target:g.t,saved:g.c}}),
+    herd:{year:new Date().getFullYear(),econResult:Math.round(H.econ),cashProfit:Math.round(H.cash),revenue:H.rev,costs:H.cost,deadLossValue:Math.round(H.loss),herdValueEnd:Math.round(H.vC),heads:H.rows.map(function(r){return{sp:r.sp,open:r.open,close:r.close}})},
+    portfolio:S.inv.map(function(h){var st=histStats(h);return{t:h.t,qty:h.q,buy:h.b,price:h.p,div:h.d,eps:h.e,bookValue:h.v,fund:h.fund,stats:st&&{r1m:st.r1m,r3m:st.r3m,r12m:st.r12m,vol:st.vol,maxDrawdown:st.dd}}}),herdForecast:herdForecast(new Date().getFullYear())}}
+function proFeat(fn){if(S.proOn)fn();else setState({showPro:true})}
+function askAI(def){
+  if(!S.proOn){setState({showPro:true});return}
+  sheet("🤖 "+T("AI зөвлөх","AI кеңесші"),[{k:"q",label:T("Асуулт","Сұрағыңыз"),val:def||"",ph:T("Жишээ: Өрөө хэрхэн хурдан төлөх вэ?","Мысалы: Қарызды қалай тезірек жабамын?")}],function(o){
+    if(!o.q)return;
+    if(!S.aiOk&&!confirm(T("Дүн, ангиллын мэдээлэл (нэр, гүйлгээний тайлбаргүй) AI-д илгээгдэнэ. Зөвшөөрч байна уу?","Сомалар мен санаттар (аты-жөні, жазба атаулары жоқ) AI-ға жіберіледі. Келісесіз бе?")))return;
+    S.aiOk=true;var h=showText("🤖","⏳ …");
+    fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:o.q,context:aiContext(),lang:S.lg})})
+      .then(function(r){return r.json()}).then(function(j){h.set(j.answer||("⚠️ "+(j.error||"AI жауап бермеді")))})
+      .catch(function(){h.set(T("AI серверт холбогдсонгүй. api/ask.js файлыг Vercel-д байршуулж ANTHROPIC_API_KEY тохируулна уу.","AI серверіне қосылмады. api/ask.js файлын Vercel-ге жүктеп, ANTHROPIC_API_KEY орнатыңыз."))})})}
+function renderMore(mn){
+  var it=[["bank","🏦",T("Банк тайлан","Банк анықтамасы")],["math","🧮",T("Математик тооцоо","Математикалық есеп")],["tips","💡",T("Зөвлөгөө","Кеңестер")]];
+  return[card(it.map(function(x){return el("div",{className:"row",style:{cursor:"pointer",padding:"16px 0"},onClick:function(){setState({tab:x[0]});window.scrollTo(0,0)}},[el("span",{style:{fontSize:"15px",fontWeight:"700"}},x[1]+"  "+x[2]),el("span",{className:"muted"},"›")])})),
+    btn("🧠 "+T("Ухаалаг шинжилгээ","Ақылды талдау"),"btn-acc",function(){smartMenu()})]}
+
+// ===== МАЛ =====
+function spl(){return[["sheep","🐑",T("Хонь","Қой")],["goat","🐐",T("Ямаа","Ешкі")],["cow","🐄",T("Үхэр","Сиыр")],["horse","🐎",T("Морь","Жылқы")],["camel","🐪",T("Тэмээ","Түйе")]]}
+function evt(){return[["born","🍼 "+T("Төл","Төл")],["sold","💰 "+T("Зарсан","Сатылды")],["died","☠️ "+T("Хорогдол","Шығын (өлім)")],["bought","🛒 "+T("Худалдан авсан","Сатып алынды")],["cost","🌾 "+T("Тэжээл/эм/зардал","Азық/дәрі/шығын")],["price","💲 "+T("Үнэ шинэчлэх","Баға жаңарту")],["start","📋 "+T("Эхний тоо","Бастапқы қор")]]}
+function herdAt(sp,d){var n=0;S.herd.ev.forEach(function(e){if(e.sp!==sp||e.d>d)return;if(e.t==="start"||e.t==="born"||e.t==="bought")n+=e.q;else if(e.t==="sold"||e.t==="died")n-=e.q});return n}
+function priceAt(sp,d){var b=null,f=null;S.herd.ev.forEach(function(e){if(e.sp!==sp||e.t!=="price")return;if(e.d<=d&&(!b||e.d>=b.d))b=e;if(!f||e.d<f.d)f=e});return b?b.a:(f?f.a:0)}
+function herdSum(Y){
+  var a=(Y-1)+"-12-31",b=Y+"-12-31",ys=String(Y),rows=[],rev=0,pur=0,cost=0,loss=0,vO=0,vC=0,stv=0;
+  spl().forEach(function(s){var r={sp:s[0],emo:s[1],name:s[2],open:herdAt(s[0],a),close:herdAt(s[0],b),born:0,bought:0,sold:0,died:0,st:0};
+    r.pC=priceAt(s[0],b);r.pO=priceAt(s[0],a)||r.pC;
+    S.herd.ev.forEach(function(e){if(e.sp!==s[0]||e.d.slice(0,4)!==ys)return;
+      if(e.t==="born")r.born+=e.q;if(e.t==="bought"){r.bought+=e.q;pur+=e.a}if(e.t==="sold"){r.sold+=e.q;rev+=e.a}
+      if(e.t==="died"){r.died+=e.q;loss+=e.q*priceAt(s[0],e.d)}if(e.t==="start"){r.st+=e.q;stv+=e.q*(priceAt(s[0],e.d)||r.pC)}});
+    r.vO=r.open*r.pO;r.vC=r.close*r.pC;vO+=r.vO;vC+=r.vC;rows.push(r)});
+  S.herd.ev.forEach(function(e){if(e.t==="cost"&&e.d.slice(0,4)===ys)cost+=e.a});
+  return{rows:rows,rev:rev,pur:pur,cost:cost,loss:loss,vO:vO,vC:vC,cash:rev-pur-cost,econ:(vC-vO-stv)+rev-pur-cost}}
+function evSheet(t,sp){
+  sheet("🐑 "+T("Малын бүртгэл","Мал жазбасы"),[{k:"t",sel:evt(),val:t||"born",label:T("Төрөл","Түрі")},{k:"s",sel:spl().map(function(x){return[x[0],x[1]+" "+x[2]]}),val:sp||"sheep",label:T("Мал","Мал түрі")},
+    {k:"q",num:1,label:T("Толгой тоо","Саны (бас)"),val:""},{k:"a",num:1,label:T("Дүн ₮ (зарсан/авсан/зардал = нийт, үнэ = 1 толгойн)","Сома ₮ (сату/сатып алу/шығын = жалпы, баға = 1 бастікі)"),val:""},
+    {k:"d",date:1,label:T("Огноо","Күні"),val:TODAY},{k:"n",label:T("Тэмдэглэл","Ескертпе"),val:""}],function(o){
+    var bad=(o.t==="cost"||o.t==="price")?!(o.a>0):!(o.q>0);if(bad){alert(T("Тоо/дүнгээ оруулна уу","Саны/сомасын енгізіңіз"));return}
+    S.herd.ev.push({id:Date.now(),t:o.t,sp:o.s,q:o.q||0,a:o.a||0,d:o.d||TODAY,n:o.n});persist();render()})}
+function renderHerd(mn){
+  var n=[],Y=S.hy||new Date().getFullYear(),H=herdSum(Y),R=function(x){return fmt(Math.round(x))};
+  n.push(el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},[el("button",{className:"chip",onClick:function(){S.hy=Y-1;render()}},"‹"),el("b",{style:{fontSize:"14px"}},"🐑 "+T("Малын жил ","Мал жылы ")+Y),el("button",{className:"chip",onClick:function(){S.hy=Y+1;render()}},"›")]));
+  if(!S.herd.ev.length){n.push(card([el("div",{style:{fontSize:"14px",fontWeight:"800",marginBottom:"6px"}},T("Малаа бүртгэе","Малыңызды тіркейік")),el("div",{className:"muted",style:{lineHeight:"1.8",marginBottom:"10px"}},T("1) Эхний тоо толгойг оруул 2) Үнийг оруул 3) Төл, зарлага, хорогдлыг нэмээд яв. Жилийн ашиг, алдагдлыг би тооцно.","1) Бастапқы санын енгізіңіз 2) Бағасын қойыңыз 3) Төл, сату, шығынды қоса беріңіз. Жылдық пайда-зиянды өзім есептеймін.")),btn("📋 "+T("Эхний тоо оруулах","Бастапқы қорды енгізу"),"btn-acc",function(){evSheet("start")})]))}
+  else{
+    var heads=H.rows.reduce(function(a,r){return a+(r.open+r.close)/2},0),born=H.rows.reduce(function(a,r){return a+r.born},0),died=H.rows.reduce(function(a,r){return a+r.died},0),sold=H.rows.reduce(function(a,r){return a+r.sold},0);
+    var expo=H.rows.reduce(function(a,r){return a+r.open+r.born+r.bought+r.st},0),mort=expo>0?died/expo*100:0,avgSale=sold>0?H.rev/sold:0;
+    n.push(el("div",{className:"hero"+(H.econ<0?" neg":"")},[el("div",{className:"k"},T("ЖИЛИЙН ҮР ДҮН (мал үнэ цэнийн өөрчлөлттэй)","ЖЫЛДЫҚ НӘТИЖЕ (қор құнының өзгерісімен)")),el("div",{className:"v"},R(H.econ)),el("div",{className:"d",style:{paddingBottom:"14px"}},T("Бэлэн мөнгөний ашиг: ","Қолма-қол пайда: ")+R(H.cash))]));
+    n.push(card([el("div",{className:"g2",style:{gridTemplateColumns:"1fr 1fr"}},[[T("Борлуулалт","Сатудан түсім"),R(H.rev),"#39C98A"],[T("Тэжээл/эм/зардал","Азық/дәрі/шығын"),R(H.cost),"#F06B72"],[T("Худалдан авалт","Сатып алу"),R(H.pur),"#F06B72"],[T("Сүүлийн малын үнэ","Жыл соңы қор құны"),R(H.vC),"#C8A96B"],[T("Хорогдлын үнэ","Өлім шығыны"),R(H.loss),"#F06B72"],[T("Төл","Төл саны"),born+" "+T("толгой","бас"),"#39C98A"]].map(function(k){return el("div",{className:"insight",style:{margin:"0 0 6px"}},[el("div",{className:"muted"},k[0]),el("b",{style:{color:k[2],fontSize:"13px"}},k[1])])})),
+      el("div",{className:"muted",style:{marginTop:"4px",lineHeight:"1.8"}},T("Хорогдол ","Өлім-жітім ")+mort.toFixed(1)+"%"+(mort>5?" ⚠️":"")+" · "+T("1 толгойд ногдох зардал ","1 басқа шығын ")+(heads>0?R(H.cost/heads):"—")+(sold>0?" · "+T("дундаж зарах үнэ ","орташа сату бағасы ")+R(avgSale):""))]));
+    var tb=[el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"4px"}},T("Малын тоо ба үнэ","Мал саны мен бағасы"))];
+    H.rows.forEach(function(r){if(!r.open&&!r.close&&!r.pC)return;var g=r.open>0?(r.close-r.open)/r.open*100:null,pg=r.pO>0&&r.pC?(r.pC-r.pO)/r.pO*100:null;
+      tb.push(el("div",{className:"row",style:{cursor:"pointer"},onClick:function(){evSheet("price",r.sp)}},[el("div",{},[el("div",{style:{fontSize:"13px",fontWeight:"700"}},r.emo+" "+r.name+": "+r.open+" → "+r.close+(g!=null?" ("+(g>=0?"+":"")+g.toFixed(0)+"%)":"")),el("div",{className:"muted"},"+"+r.born+" "+T("төл","төл")+" · −"+r.sold+" "+T("зарсан","сатылды")+" · −"+r.died+" "+T("хорогдол","өлім")+(r.bought?" · +"+r.bought+" "+T("авсан","алынды"):"")+" · 💲"+fmtS(r.pC)+(pg!=null?" ("+(pg>=0?"+":"")+pg.toFixed(0)+"%)":""))]),el("b",{style:{fontSize:"12px"}},R(r.vC))]))});
+    n.push(card(tb));
+    n.push(card([el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"6px"}},"🧠 "+T("Малын ухаалаг шинжилгээ","Малдың ақылды талдауы")),el("div",{className:"insight",style:{margin:0,lineHeight:"1.8"}},herdInsights(Y).join("\n"))]))}
+  n.push(el("div",{className:"qa",style:{gridTemplateColumns:"repeat(3,1fr)"}},[["🍼","born",T("Төл","Төл")],["💰","sold",T("Зарсан","Сату")],["☠️","died",T("Хорогдол","Өлім")],["🌾","cost",T("Зардал","Шығын")],["💲","price",T("Үнэ","Баға")],["🛒","bought",T("Авсан","Алу")]].map(function(a){return el("button",{onClick:function(){evSheet(a[1])}},[el("b",{},a[0]),a[2]])})));
+  var evs=S.herd.ev.filter(function(e){return e.d.slice(0,4)===String(Y)}).sort(function(a,b){return b.d.localeCompare(a.d)}).slice(0,15);
+  if(evs.length){var lst=[el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"4px"}},T("Сүүлийн бичлэг","Соңғы жазбалар"))];
+    evs.forEach(function(e){var sp=spl().filter(function(x){return x[0]===e.sp})[0]||["","",""],tl=evt().filter(function(x){return x[0]===e.t})[0];
+      lst.push(el("div",{className:"row"},[el("div",{},[el("div",{style:{fontSize:"12px",fontWeight:"600"}},tl[1]+" · "+sp[1]+" "+sp[2]+(e.q?" ×"+e.q:"")),el("div",{className:"muted"},e.d+(e.n?" · "+e.n:""))]),el("div",{style:{display:"flex",alignItems:"center"}},[el("b",{style:{fontSize:"12px"}},e.a?fmt(e.a):""),el("button",{className:"xbtn",onClick:function(){if(confirm(T("Устгах уу?","Өшіру керек пе?"))){S.herd.ev=S.herd.ev.filter(function(x){return x.id!==e.id});persist();render()}}},"✕")])]))});
+    n.push(card(lst))}
+  n.push(btn("🔮 "+T("Хэдэн жилд хэд болох · зудын шалгалт · PRO","Қанша жылда қанша болады · зуд сынағы · PRO"),"btn-acc",function(){proFeat(function(){showText("🔮",herdForecast(Y))})}));
+  n.push(btn("🧠 "+T("Малын ухаалаг шинжилгээ","Малдың ақылды талдауы"),"",function(){smartRun("herd")},{background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.12)"}));
+  return n}
+
+// ===== ИНВЕСТИЦИЯ / MSE =====
+var MSE_TOP=[["KHAN","Khan Bank"],["TTL","Tavan Tolgoi"],["GLMT","Golomt Bank"],["XAC","XacBank"],["APU","APU"],["GOV","Gobi"],["TDB","Trade Development Bank"],["MSE","Mongolian Stock Exchange"],["INV","Invescore NBFI"],["CUMN","Premium Nexus"],["SBM","State Bank"],["BOGD","Bogd Bank"],["AARD","Ard Financial Group"],["LEND","Lendmn NBFI"],["TUM","Tumen Shuvuut"],["SUU","Suu"],["MLG","Monlogistics Holding"],["MNDL","Mandal Insurance"],["ADB","Ard Credit NBFI"],["MNP","Mongol Shuudan"]],MSE_ID={KHAN:"563",MSE:"510"};
+function mseParse(html,id){
+  var txt=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g,"\n").replace(/&nbsp;/g," ").replace(/[ \t]+/g," "),flat=txt.replace(/\s+/g," ");
+  var num=function(x){return x==null?null:parseFloat(String(x).replace(/,/g,""))},g=function(re,src){var m=(src||txt).match(re),v=m?num(m[1]):null;return isFinite(v)?v:null};
+  var seen={},rr=/(?:^| )(\d+) ([\d,.]+) ([\d,.]+) ([\d,.]+) ([\d,.]+) ([\d,]+) ([\d,]+) (\d{4}-\d{2}-\d{2})/g,m;
+  while((m=rr.exec(flat)))seen[m[8]]=[m[8],num(m[5]),num(m[6])];
+  var hist=Object.keys(seen).map(function(k){return seen[k]}).filter(function(x){return x[1]>0}).sort(function(a,b){return a[0]<b[0]?-1:1}).slice(-400),fund=null;
+  txt.split(/Balance sheet/i).slice(1).some(function(c){var ta=g(/Total assets\s*([-\d,.]+)/i,c);if(ta>0){fund={assets:ta,liabilities:g(/Total liabilities\s*([-\d,.]+)/i,c),equity:g(/Total owner`?s equity\s*([-\d,.]+)/i,c),netIncome:g(/Net income\s*([-\d,.]+)/i,c),dividend:g(/Dividend \/common\/\s*([-\d,.]+)/i,c)};return true}return false});
+  var r52=txt.match(/52 weeks data:\s*([\d,.]+)\s*-\s*([\d,.]+)/i),out={id:id,price:g(/Closing price:\s*([\d,.]+)/i)||g(/Previous closing price:\s*([\d,.]+)/i)||(hist.length?hist[hist.length-1][1]:null),prev:g(/Previous closing price:\s*([\d,.]+)/i),shares:g(/Outstanding shares:\s*([\d,.]+)/i),low52:r52?num(r52[1]):null,high52:r52?num(r52[2]):null,hist:hist,fund:fund,ts:Date.now()};
+  return out.price>0?out:null}
+function mseFetch(id){
+  var u="https://mse.mn/en/company/"+id,tt=function(p,ms){return Promise.race([p,new Promise(function(_,rj){setTimeout(function(){rj("t")},ms)})])};
+  var proxies=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?"];
+  var viaProxy=function(){return proxies.reduce(function(ch,px){return ch.catch(function(){return tt(fetch(px+encodeURIComponent(u)),14000).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var o=mseParse(t,id);if(!o)throw 0;return o})})},Promise.reject())};
+  return tt(fetch(apiBase()+"/api/mse?id="+id),9000).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!(j&&j.price>0))throw 0;return j}).catch(viaProxy)}
+function apiBase(){return location.protocol.indexOf("http")===0?"":(localStorage.getItem("ad_api")||"https://kerek.vercel.app")}
+function toMs(){return window.__TO||7000}
+function mseGet(url){
+  var tt=function(p,ms){return Promise.race([p,new Promise(function(_,rj){setTimeout(function(){rj(new Error("timeout"))},ms)})])};
+  var P=[["direct",function(u){return u}],["allorigins",function(u){return"https://api.allorigins.win/raw?url="+encodeURIComponent(u)}],["corsproxy",function(u){return"https://corsproxy.io/?"+encodeURIComponent(u)}],["codetabs",function(u){return"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)}],["thingproxy",function(u){return"https://thingproxy.freeboard.io/fetch/"+u}]];
+  if(window.__pxl){var i=P.findIndex(function(x){return x[0]===window.__pxl});if(i>0)P.unshift(P.splice(i,1)[0])}
+  return P.reduce(function(ch,x){return ch.catch(function(){return tt(fetch(x[1](url)),toMs()).then(function(r){if(!r.ok)throw new Error(x[0]+" HTTP "+r.status);return r.text()}).then(function(t){window.__pxl=x[0];return t}).catch(function(e){window.__merrs=window.__merrs||{};window.__merrs[x[0]+": "+((e&&e.message)||e)]=1;throw e})})},Promise.reject())}
+function mseDayParse(html){
+  var ids={},m,re=/href="[^"]*company\/(\d+)[^"]*"[^>]*>\s*([A-Z][A-Z0-9]{1,5})\s*</g;while((m=re.exec(html)))ids[m[2]]=m[1];
+  var txt=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," "),rows={},n=function(x){return parseFloat(x.replace(/,/g,""))};
+  var rr=/(?:^| )([A-Z][A-Z0-9]{1,5}) ([\d,.]+) ([\d,.]+) ([\d,.]+) ([\d,.]+) ([\d,.]+) (-?[\d,.]+) (-?[\d.]+)% ([\d,]+) ([\d,]+)/g;
+  while((m=rr.exec(txt)))rows[m[1]]=[n(m[2]),n(m[3]),n(m[4]),n(m[5]),n(m[6]),n(m[9]),n(m[10])];
+  return{rows:rows,ids:ids}}
+function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function mseMarket(progress){
+  window.__merrs={};var say=function(m){if(progress)progress(m)};
+  var save=function(mk){try{localStorage.setItem("ad_mkt",JSON.stringify(mk))}catch(e){}window.__mk=mk;return mk};
+  say("⏳ 1/2 "+T("сервер ","сервер ")+(apiBase()||location.host)+"/api/mse …");
+  return Promise.race([fetch(apiBase()+"/api/mse?market=1"),new Promise(function(_,rj){setTimeout(function(){rj(new Error("timeout"))},toMs()*1.6)})]).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status+(r.status===404?" (api/mse.js жүктелмеген)":""));return r.json()}).then(function(j){if(!j||!j.days||!Object.keys(j.days).length)throw new Error(j&&j.error?j.error:"бос жауап");return save(j)})
+    .catch(function(e){window.__merrs["api: "+((e&&e.message)||e)]=1;say("⚠️ api: "+((e&&e.message)||e)+"\n⏳ 2/2 "+T("прокси арқылы…","прокси арқылы…"));return mseMarketProxy(progress)})}
+function mseMarketProxy(progress){
+  var days=[],t=new Date();for(var i=0;i<45;i++){var x=new Date(t.getTime()-i*864e5),w=x.getDay();if(w>0&&w<6)days.push(ymd(x))}
+  var res={},ids={},idx=1,done=1,fails=0,say=function(m){if(progress)progress(m)};
+  var add=function(dt,h){var q=mseDayParse(h);if(Object.keys(q.rows).length)res[dt]=q.rows;for(var k in q.ids)ids[k]=q.ids[k]};
+  return mseGet("https://mse.mn/en/trade_history/"+days[0]).then(function(h){add(days[0],h);
+    function worker(){if(idx>=days.length)return Promise.resolve();var dt=days[idx++];
+      return mseGet("https://mse.mn/en/trade_history/"+dt).then(function(h2){add(dt,h2);fails=0}).catch(function(){if(++fails>=6)idx=days.length}).then(function(){done++;say("⏳ "+done+"/"+days.length);return worker()})}
+    return Promise.all([worker(),worker(),worker(),worker()])}).then(function(){
+    if(!Object.keys(res).length)throw new Error("no data");var mk={ts:Date.now(),days:res,ids:ids};try{localStorage.setItem("ad_mkt",JSON.stringify(mk))}catch(e){}window.__mk=mk;return mk})}
+function mkSeries(mk,sym){var o=[];Object.keys(mk.days).sort().forEach(function(d){var r=mk.days[d][sym];if(r)o.push([d,r[4],r[5],r[6]])});return o}
+function mkStats(mk,sym){
+  var a=mkSeries(mk,sym),D=Object.keys(mk.days).length,n=a.length;if(n<4)return null;
+  var c=a.map(function(x){return x[1]}),last=c[n-1],r=[];for(var i=1;i<n;i++)if(c[i-1]>0&&c[i]>0)r.push(Math.log(c[i]/c[i-1]));
+  var mu=r.reduce(function(x,y){return x+y},0)/r.length,sd=Math.sqrt(r.reduce(function(x,y){return x+(y-mu)*(y-mu)},0)/Math.max(1,r.length-1)),pk=c[0],dd=0;c.forEach(function(x){if(x>pk)pk=x;var d=(x-pk)/pk;if(d<dd)dd=d});
+  var r20=last/c[Math.max(0,n-21)]-1,vol=sd*Math.sqrt(250),act=n/D,avgV=a.reduce(function(x,y){return x+y[3]},0)/n,cl=function(x,lo,hi){return Math.max(lo,Math.min(hi,x))};
+  var sc=35*cl((r20+.15)/.3,0,1)+25*(1-cl(vol/.8,0,1))+15*(1-cl(-dd/.25,0,1))+25*cl(act,0,1);
+  return{sym:sym,p:last,d1:last/c[n-2]-1,r20:r20,vol:vol,dd:dd,act:act,avgV:avgV,n:n,D:D,score:sc,verdict:sc>=65?"🟢":sc>=45?"🟡":"🔴"}}
+function mkScan(mk){var syms={};Object.keys(mk.days).forEach(function(d){for(var k in mk.days[d])syms[k]=1});return Object.keys(syms).map(function(k){return mkStats(mk,k)}).filter(Boolean).sort(function(a,b){return b.score-a.score})}
+function mkScanText(mk){
+  var L=mkScan(mk),ds=Object.keys(mk.days).sort(),M=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")};
+  var o=["📡 "+T("MSE зах зээл · ","MSE нарығы · ")+ds[0]+" → "+ds[ds.length-1]+" ("+ds.length+T(" арилжааны өдөр"," сауда күні")+", "+L.length+T(" хувьцаа"," акция")+")",T("Оноо = импульс 35 + эрсдэл 25 + уналт 15 + ликвид 25 (үнэ/ликвидийн загвар; ногдол ашиг, EPS ороогүй)","Балл = импульс 35 + тәуекел 25 + құлау 15 + өтімділік 25 (баға/өтімділік моделі; дивиденд, EPS кірмеген)"),""];
+  L.slice(0,15).forEach(function(x,i){o.push((i+1)+". "+x.sym+" "+x.verdict+" "+Math.round(x.score)+" · "+x.p+" ("+pc(x.d1)+") · "+T("20ө ","20к ")+pc(x.r20)+" · "+T("хэлбэлзэл ","тербеліс ")+Math.round(x.vol*100)+"% · "+T("идэвх ","белсенділік ")+Math.round(x.act*100)+"% · "+T("дундаж эргэлт ","орташа айналым ")+M(x.avgV)+(x.act<.3?" ⚠️":""))});
+  var bad=L.filter(function(x){return x.act<.3}).length;if(bad)o.push("",T("⚠️ "+bad+" хувьцаа ховор арилжаалагддаг — зарахад хэцүү байж болно.","⚠️ "+bad+" акция сирек сатылады — сату қиын болуы мүмкін."));
+  var nid=Object.keys(mk.ids||{}).length;o.push("",nid?"🔗 "+T("Компанийн ID автоматаар олдсон: ","Компания ID автоматты табылды: ")+nid+" — "+T("🔄 дарвал EPS, ногдол ашгийг татна.","🔄 басқанда EPS, дивидендті тартады."):"ℹ️ "+T("Бүрэн загвар (P/E, ногдол ашиг, ROE)-д компанийн ID хэрэгтэй (Khan=563).","Толық модель (P/E, дивиденд, ROE) үшін компания ID керек (Khan=563)."));
+  o.push(T("Кепил биш — сургалтын шинжилгээ.","Кепіл емес — оқу мақсатындағы талдау."));return o.join("\n")}
+function mseScan(){
+  var box=showText("📡 MSE","⏳ …"),t0=Date.now(),msg="",tick=setInterval(function(){box.set("⏳ "+Math.round((Date.now()-t0)/1000)+T(" сек"," сек")+"\n"+msg+"\n\n"+Object.keys(window.__merrs||{}).slice(0,5).join("\n"))},700);
+  mseMarket(function(m){msg=String(m)}).then(function(mk){clearInterval(tick);box.set(mkScanText(mk));render()}).catch(function(){clearInterval(tick);
+    box.set(T("MSE-ээс өгөгдөл татаж чадсангүй.","MSE-ден дерек тарта алмады.")+"\n\n"+Object.keys(window.__merrs||{}).slice(0,6).join("\n")+"\n\n"+T("Найдвартай шийдэл: api/mse.js-ийг Vercel-д байршуулж, ","Сенімді шешім: api/mse.js файлын Vercel-ге жүктеп, ")+(apiBase()||location.host)+"/api/mse?market=1 "+T("хаягийг нээж шалгана уу.","адресін ашып тексеріңіз."))})}
+function invTop(){
+  var mk=window.__mk;if(!mk){alert(T("Эхлээд 📡 скан хий","Алдымен 📡 сканерлеңіз"));return}
+  var add=0;mkScan(mk).filter(function(x){return x.score>=45&&x.act>=.3}).slice(0,5).forEach(function(x){if(S.inv.some(function(h){return h.t===x.sym}))return;var ser=mkSeries(mk,x.sym);
+    S.inv.push({id:Date.now()+add,t:x.sym,mid:(mk.ids&&mk.ids[x.sym])||MSE_ID[x.sym]||"",q:0,b:0,p:x.p,hist:ser.map(function(z){return[z[0],z[1]]}),ts:mk.ts});add++});
+  persist();render()}
+function rSheet(){sheet(T("Шаардлагатай өгөөж","Талап етілетін кіріс"),[{k:"r",dec:1,label:T("% (жишээ: хадгаламжийн хүү + эрсдэлийн нэмэгдэл)","% (мысалы: депозит пайызы + тәуекел қосымшасы)"),val:(S.rreq||.2)*100}],function(o){S.rreq=Math.min(.6,Math.max(.05,o.r/100));persist();render()})}
+function invSheetFull(h){
+  var ed=!!h,f=[];
+  if(!ed)f.push({k:"pick",sel:[["","— MSE Top-20 —"]].concat(MSE_TOP.map(function(x){return[x[0],x[0]+" · "+x[1]]})),val:"",label:T("MSE жагсаалтаас сонгох","MSE тізімінен таңдау")});
+  f=f.concat([{k:"t",label:T("Нэр / тикер","Атауы / тикер"),val:ed?h.t:"",ph:"KHAN"},{k:"mid",label:T("MSE компанийн ID (mse.mn/en/company/ID; Khan=563)","MSE компания ID (mse.mn/en/company/ID; Khan=563)"),val:ed?h.mid:"",ph:"563"},
+    {k:"q",num:1,label:T("Ширхэг (0 = зөвхөн дагах)","Саны (0 = тек бақылау)"),val:ed?h.q:""},{k:"b",dec:1,label:T("Авсан үнэ ₮","Сатып алған баға ₮"),val:ed?h.b:""},{k:"p",dec:1,label:T("Одоогийн үнэ ₮","Қазіргі баға ₮"),val:ed?h.p:""},
+    {k:"d",dec:1,label:T("Жилийн ногдол ашиг/ширхэг ₮","Жылдық дивиденд/дана ₮"),val:ed?h.d:""},{k:"e",dec:1,label:"EPS ₮",val:ed?h.e:""},{k:"v",dec:1,label:T("Номын үнэ/ширхэг ₮","Кітаптық құн/дана ₮"),val:ed?h.v:""}]);
+  sheet(ed?"✎ "+h.t:"＋ "+T("Хувьцаа","Акция"),f,function(o){
+    var t=o.t||o.pick;if(!t)return;var x=ed?h:{id:Date.now()};x.t=t;x.mid=extractId(o.mid)||MSE_ID[(o.pick||t).toUpperCase()]||"";x.q=o.q||0;x.b=o.b;x.p=o.p||o.b;x.d=o.d;x.e=o.e;x.v=o.v;if(!ed)S.inv.push(x);persist();render()})}
+function extractId(v){var m=String(v||"").match(/company\/(\d+)/);return m?m[1]:String(v||"").replace(/\D/g,"")}
+function invSheet(h){
+  if(h){invSheetFull(h);return}
+  var names={};MSE_TOP.forEach(function(x){names[x[0]]=x[1]});
+  var tk=window.__mk?mkScan(window.__mk).map(function(x){return x.sym}):[];MSE_TOP.forEach(function(x){if(tk.indexOf(x[0])<0)tk.push(x[0])});
+  sheet("＋ "+T("Хувьцаа","Акция")+" · "+T("бусдыг нь автомат","қалғаны автомат"),[
+    {k:"pick",sel:[["","— "+T("жагсаалтаас сонгох","тізімнен таңдау")+" —"]].concat(tk.map(function(x){return[x,x+(names[x]?" · "+names[x]:"")]})),val:"",label:T("Хувьцаа","Акция")},
+    {k:"t",label:T("Эсвэл тикер бичих","Немесе тикер жазыңыз"),val:"",ph:"KHAN"},
+    {k:"q",num:1,label:T("Хэдэн ширхэг байгаа? (хоосон = зөвхөн дагах)","Неше акция бар? (бос = тек бақылау)"),val:""},
+    {k:"b",dec:1,label:T("Ямар үнээр авсан? (хоосон = одоогийн үнэ)","Қандай бағамен алдыңыз? (бос = қазіргі баға)"),val:""},
+    {k:"l",label:T("mse.mn компанийн холбоос (заавал биш — EPS, ногдол ашгийг автоматаар татна)","mse.mn компания сілтемесі (міндетті емес — EPS, дивидендті автоматты тартады)"),val:"",ph:"mse.mn/en/company/563"}],function(o){
+    var t=(o.t||o.pick||"").toUpperCase().trim();if(!t)return;
+    var ex=S.inv.filter(function(x){return x.t===t})[0],x=ex||{id:Date.now()};
+    x.t=t;x.q=o.q||x.q||0;if(o.b>0)x.b=o.b;x.p=x.p||0;
+    x.mid=extractId(o.l)||x.mid||MSE_ID[t]||(window.__mk&&window.__mk.ids&&window.__mk.ids[t])||"";
+    if(!ex)S.inv.push(x);persist();render();invUpdate()})}
+function invQuick(){
+  if(S.inv.some(function(h){return h.t==="KHAN"}))return;
+  S.inv.push({id:Date.now(),t:"KHAN",mid:"563",q:0,b:0,p:2083,sh:1912198000,lo:1219,hi:2093,ts:null,note:"2026-10-07"});persist();render()}
+function invUpdate(silent){
+  if(!S.inv.length){alert(T("Эхлээд хувьцаа нэмнэ үү","Алдымен акция қосыңыз"));return}
+  var box=silent?{set:function(){}}:showText("📡 MSE","⏳ mse.mn …");
+  (window.__mk&&Date.now()-window.__mk.ts<1800e3?Promise.resolve(window.__mk):mseMarket(function(m){box.set("⏳ "+m)})).catch(function(){return null}).then(function(mk){
+    var pu=0;
+    if(mk)S.inv.forEach(function(h){var a=mkSeries(mk,h.t);if(a.length){h.p=a[a.length-1][1];if(!(h.b>0))h.b=h.p;h.prev=a.length>1?a[a.length-2][1]:h.prev;h.ts=mk.ts;if(!(h.hist&&h.hist.length>a.length))h.hist=a.map(function(x){return[x[0],x[1]]});pu++}if(!h.mid&&mk.ids&&mk.ids[h.t])h.mid=mk.ids[h.t]});
+    var hs=S.inv.filter(function(h){return h.mid}),done=0,ok=0;
+    var fin=function(){persist();box.set(T("Үнэ шинэчлэгдсэн: ","Баға жаңартылды: ")+pu+"/"+S.inv.length+" · "+T("санхүүгийн тайлан: ","қаржы есебі: ")+ok+"/"+hs.length+(!mk?"\n⚠️ "+T("MSE зах зээлийн өгөгдөл татагдсангүй","MSE нарық деректері жүктелмеді"):"")+"\n"+T("Загвар автоматаар дахин тооцоологдлоо.","Модель автоматты қайта есептелді."));if(!silent||S.tab==="inv")render()};
+    if(!hs.length){fin();return}
+    hs.forEach(function(h){mseFetch(h.mid).then(function(j){
+      if(!(mk&&mkSeries(mk,h.t).length)){h.p=j.price;h.prev=j.prev;h.ts=j.ts}if(!(h.b>0))h.b=h.p;
+      h.lo=j.low52;h.hi=j.high52;h.sh=j.shares||h.sh;if(j.hist&&j.hist.length>(h.hist||[]).length)h.hist=j.hist.slice(-300).map(function(x){return[x[0],x[1]]});
+      if(j.fund){h.fund=j.fund;var sh=h.sh;if(sh){if(!h.e&&j.fund.netIncome)h.e=+(j.fund.netIncome/sh).toFixed(2);if(!h.v&&j.fund.equity)h.v=+(j.fund.equity/sh).toFixed(2)}if(!h.d&&j.fund.dividend>0)h.d=j.fund.dividend}
+      ok++}).catch(function(){}).then(function(){done++;if(done===hs.length)fin()})})})}
+function histStats(h){
+  var a=h.hist||[];if(a.length<10)return null;var c=a.map(function(x){return x[1]}),n=c.length,last=c[n-1],at=function(k){return c[Math.max(0,n-1-k)]},r=[];
+  for(var i=1;i<n;i++)if(c[i-1]>0&&c[i]>0)r.push(Math.log(c[i]/c[i-1]));
+  var mu=r.reduce(function(x,y){return x+y},0)/r.length,sd=Math.sqrt(r.reduce(function(x,y){return x+(y-mu)*(y-mu)},0)/Math.max(1,r.length-1));
+  var pk=c[0],dd=0;c.forEach(function(x){if(x>pk)pk=x;var d=(x-pk)/pk;if(d<dd)dd=d});
+  var yrs=Math.max(.25,(new Date(a[n-1][0])-new Date(a[0][0]))/31557600000);
+  return{r1m:last/at(21)-1,r3m:last/at(63)-1,r12m:last/at(250)-1,vol:sd*Math.sqrt(250),dd:dd,cagr:Math.pow(last/c[0],1/yrs)-1,yrs:yrs,n:n}}
+function pc(x){return(x>=0?"+":"")+(x*100).toFixed(1)+"%"}
+function invForecast(h){
+  var st=histStats(h),cl=function(x,a,b){return Math.max(a,Math.min(b,x))},r0=st?cl(st.cagr,-.05,.12):.05,q=h.q||1,p=h.p,d=h.d||0,cost=q*(h.b||p),val=q*p,inc=q*d,o=[];
+  var M=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")+" ₮"};
+  o.push("📌 "+h.t+" · "+q+" × "+p+" = "+M(val)+" ("+T("сатып алу ","сатып алу ")+M(cost)+")");
+  o.push(T("Өсөлтийн таамаг: ","Өсім болжамы: ")+(st?T("түүхэн ","тарихи ")+pc(st.cagr)+"/жыл → "+T("хязгаарласан ","шектелген ")+pc(r0):T("түүх байхгүй → ","тарих жоқ → ")+pc(r0))+" (−5%…+12%)");
+  [[T("Муу","Жаман"),-.15],[T("Дундаж","Орташа"),r0],[T("Сайн","Жақсы"),.15]].forEach(function(s){
+    o.push("— "+s[0]+" ("+pc(s[1])+"/жыл)");
+    [1,3,5].forEach(function(N){var pr=p*Math.pow(1+s[1],N),v=q*pr+inc*N,t=v-cost;o.push("  "+N+T(" жил"," жыл")+": "+T("үнэ ","баға ")+pr.toFixed(1)+" · "+T("нийт ","жалпы ")+M(v)+" ("+T("ногдол ашиг ","дивиденд ")+M(inc*N)+") → "+(t>=0?"+":"")+M(t)+" "+pc(cost>0?t/cost:0))})});
+  if(inc>0){o.push("");o.push(T("Ногдол ашгаар өртөг буцах хугацаа: ","Дивидендпен құн қайтару мерзімі: ")+(cost/inc).toFixed(1)+T(" жил"," жыл")+(val<cost?" · "+T("одоогийн алдагдлыг нөхөх: ","қазіргі зиянды жабу: ")+((cost-val)/inc).toFixed(1)+T(" жил"," жыл"):""))}
+  if(st){var lo=p*Math.exp(-st.vol),hi=p*Math.exp(st.vol);o.push("");o.push(T("Жилийн хэлбэлзэл ","Жылдық тербеліс ")+(st.vol*100).toFixed(0)+"% · "+T("1 жилийн ≈68% мужид үнэ ","1 жылдағы ≈68% аралықта баға ")+lo.toFixed(1)+" – "+hi.toFixed(1));o.push(T("Түүхэн хамгийн их уналт ","Тарихи ең үлкен құлау ")+pc(st.dd)+" · "+T("1с ","1а ")+pc(st.r1m)+" · "+T("3с ","3а ")+pc(st.r3m)+" · "+T("12с ","12а ")+pc(st.r12m))}
+  o.push("");o.push("🧪 "+T("Хүнд үе (үнэ −30%, ногдол ашиг −50%): ","Қиын кез (баға −30%, дивиденд −50%): ")+T("алдагдал ","зиян ")+M(val*.3)+(inc>0?" · "+T("дараа ногдол ашиг ","кейін дивиденд ")+M(inc*.5)+"/"+T("жил","жыл")+" → "+T("дан ногдол ашгаар нөхөх ","тек дивидендпен жабу ")+(val*.3/(inc*.5)).toFixed(1)+T(" жил"," жыл"):""));
+  o.push("");o.push("ℹ️ "+T("Таамаг нь баталгаа биш: тооцоо = ширхэг × үнэ × (1+өсөлт)^жил + ногдол ашиг × жил.","Болжам кепіл емес: есеп = дана × баға × (1+өсім)^жыл + дивиденд × жыл."));
+  return o.join("\n")}
+function stressText(){
+  var M=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")+" ₮"},tv=0,td=0;S.inv.forEach(function(h){tv+=h.q*h.p;td+=h.q*(h.d||0)});
+  var o=["🧪 "+T("Портфолио хүнд үеийн шалгалт","Портфельдің қиын кез сынағы"),T("Одоо: ","Қазір: ")+M(tv)+" · "+T("ногдол ашиг/жил ","дивиденд/жыл ")+M(td),""];
+  [[-.2,.25],[-.3,.5],[-.5,.75]].forEach(function(s){o.push(T("Үнэ ","Баға ")+(s[0]*100)+"%, "+T("ногдол ашиг ","дивиденд ")+(-s[1]*100)+"% → "+T("үлдэх ","қалады ")+M(tv*(1+s[0]))+" ("+T("алдагдал ","зиян ")+M(-tv*s[0])+") · "+T("ногдол ашиг ","дивиденд ")+M(td*(1-s[1])))});
+  S.inv.forEach(function(h){var st=histStats(h);if(st)o.push("• "+h.t+": "+T("түүхэн хамгийн их уналт ","тарихи ең үлкен құлау ")+pc(st.dd)+" · "+T("хэлбэлзэл ","тербеліс ")+(st.vol*100).toFixed(0)+"%")});
+  o.push("",T("Хэрэв алдагдлыг нөхөхөд хугацаа: ln(1/(1+уналт)) ÷ ln(1+өсөлт). Нөөц мөнгөө өөрт нь тохируулж тооцоолоорой.","Зиянды қайтару мерзімі: ln(1/(1+құлау)) ÷ ln(1+өсім). Резервті өзіңізге сай есептеңіз."));return o.join("\n")}
+function herdInsights(Y){
+  var H=herdSum(Y),o=[],R=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")+" ₮"},heads=0;
+  H.rows.forEach(function(r){heads+=(r.open+r.close)/2});
+  H.rows.forEach(function(r){if(!(r.open>0)&&!(r.close>0))return;
+    var ex=r.open+r.born+r.bought+r.st,b=r.open>0?r.born/r.open:null,m=ex>0?r.died/ex:0,s=r.open>0?r.sold/r.open:null,line=r.emo+" "+r.name+": ";
+    if(b!=null&&s!=null){var sus=Math.max(0,b-m);o.push(line+T("төл ","төл ")+Math.round(b*100)+"% · "+T("хорогдол ","өлім ")+(m*100).toFixed(1)+"% · "+T("зарсан ","сатылған ")+Math.round(s*100)+"%");
+      o.push("  "+T("Тоог хадгалан жил бүр зарж болох ≈ ","Қорды сақтап жыл сайын сатуға болады ≈ ")+Math.round(sus*r.open)+" "+T("толгой ","бас ")+"("+Math.round(sus*100)+"%) ≈ "+R(sus*r.open*r.pC));
+      o.push("  "+(s>sus+.02?"⬇️ "+T("Тоо буурна: зарлага төлөөс их","Саны азаяды: сату төлден көп"):s<sus-.02?"⬆️ "+T("Тоо өснө, илүү зарж болно ≈ ","Саны өседі, көбірек сатуға болады ≈ ")+Math.round((sus-s)*r.open)+" "+T("толгой","бас"):"✅ "+T("Тоо тогтвортой","Саны тұрақты")))}
+    else o.push(line+T("өмнөх жилийн тоо байхгүй: жилийн эхний тоог оруулбал нарийн дүн гарна","өткен жыл саны жоқ: жыл басындағы санды енгізсеңіз нақты талдау шығады"));
+    if(m>.05)o.push("  ⚠️ "+T("Хорогдол өндөр (>5%, нөхцөлт хязгаар): тэжээл, эм, хоргодлыг шалга","Өлім-жітім жоғары (>5%, шартты шек): азық, емдеу, панаға назар аударыңыз"));
+    if(r.pO>0&&r.pC>=r.pO*1.1)o.push("  📈 "+T("Үнэ өссөн ","Баға өскен ")+pc(r.pC/r.pO-1)+" — "+T("зарахад таатай","сатуға қолайлы"));
+    if(r.pO>0&&r.pC<=r.pO*.9)o.push("  📉 "+T("Үнэ буурсан ","Баға түскен ")+pc(r.pC/r.pO-1)+" — "+T("албадан биш бол хүлээ","мәжбүр болмаса күтіңіз"))});
+  if(heads>0)o.push("",T("1 толгойн жилийн зардал ≈ ","1 бастың жылдық шығыны ≈ ")+R(H.cost/heads)+" · "+T("зудын нөөц (6 сарын зардал) ≈ ","зуд қоры (6 айлық шығын) ≈ ")+R(H.cost/2)+" · "+T("зудын эрсдэл (25%) ≈ ","зуд тәуекелі (25%) ≈ ")+R(H.vC*.25));
+  return o}
+function smartMenu(){sheet("🧠 "+T("Ухаалаг шинжилгээ","Ақылды талдау"),[{k:"k",sel:[["stocks","📈 "+T("Аль хувьцаа ашигтай?","Қай акция пайдалы?")],["herd","🐑 "+T("Мал: хэдийг зарж болох вэ?","Мал: қанша сатуға болады?")],["debt","💳 "+T("Өрийг хэрхэн хурдан төлөх","Қарызды қалай тез жабу")],["budget","💰 "+T("Зардлаа хэрхэн бууруулах","Шығынды қалай азайту")],["goals","🎯 "+T("Зорилгод хэзээ хүрэх","Мақсатқа қашан жетемін")]],val:"stocks",label:T("Асуулт","Сұрақ")}],function(o){smartRun(o.k)})}
+function smartRun(k){
+  var m=calcMetrics(INC,EM),M=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")+" ₮"},o=[];
+  if(k==="stocks"){showText("📈",stockRankText());return}
+  if(k==="herd"){showText("🐑",(herdInsights(S.hy||new Date().getFullYear()).join("\n"))||T("Малын бүртгэл алга","Мал жазбасы жоқ"));return}
+  if(k==="budget"){
+    o.push(T("Орлого ","Кіріс ")+M(INC)+" · "+T("зарлага ","шығыс ")+M(m.spent)+" · "+T("үлдэгдэл ","қалдық ")+M(m.balance),"");
+    [[T("Хэрэгцээт (50%)","Қажеттілік (50%)"),m.needs,m.i50],[T("Хүсэл (30%)","Тілек (30%)"),m.wants,m.i30]].forEach(function(r){var df=r[1]-r[2];o.push(r[0]+": "+M(r[1])+" / "+M(r[2])+(df>0?" ⚠️ +"+M(df)+" → "+T("жилд ","жылына ")+M(df*12)+T(" хэмнэнэ"," үнемдейсіз"):" ✅"))});
+    o.push(T("Хадгаламж (20%): ","Жинақ (20%): ")+M(m.saved)+" / "+M(m.i20)+(m.saved<m.i20?" ⚠️ "+T("дутуу ","жетпейді ")+M(m.i20-m.saved):" ✅"));
+    var tc=CATS.filter(function(c){return!c.saving}).map(function(c){return{n:catName(c,S.lg),v:EM.filter(function(e){return e.cat===c.id&&!e.isInc}).reduce(function(a,e){return a+e.amt},0)}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}).slice(0,3);
+    if(tc.length){o.push("",T("Хамгийн их 3: ","Ең көп 3: "));tc.forEach(function(x){o.push("• "+x.n+" "+M(x.v)+" → 15% "+T("бууруулбал жилд ","азайтсаңыз жылына ")+M(x.v*.15*12))})}
+    showText("💰",o.join("\n"));return}
+  if(k==="goals"){
+    var sv=m.saved>0?m.saved:INC*.2;o.push(T("Сарын хадгаламж (тооцоо): ","Айлық жинақ (есеп): ")+M(sv),"");
+    if(!S.goals.length)o.push(T("Зорилго алга","Мақсат жоқ"));
+    S.goals.forEach(function(g){var rem=Math.max(0,g.t-g.c);o.push("🎯 "+g.n+": "+T("үлдсэн ","қалды ")+M(rem)+" · "+(sv>0?Math.ceil(rem/sv)+T(" сар"," ай"):"—")+" · "+T("12 сард хүрэх сар бүрийн дүн ","12 айда жету үшін айына ")+M(rem/12)+(sv>0?" · +20% → "+Math.ceil(rem/(sv*1.2))+T(" сар"," ай"):""))});
+    showText("🎯",o.join("\n"));return}
+  if(k==="debt"){
+    if(!S.debts.length){showText("💳",T("Өр бүртгэгдээгүй","Қарыз жоқ"));return}
+    var B=Math.max(m.saved,INC*.2);
+    var sim=function(order){var d=S.debts.map(function(x){return{v:x.v,r:x.r||0}}).sort(order),mo=0,it=0;
+      while(d.some(function(x){return x.v>.5})&&mo<600){mo++;d.forEach(function(x){if(x.v>0){var i=x.v*x.r/1200;x.v+=i;it+=i}});var left=B;d.forEach(function(x){if(x.v>0&&left>0){var q=Math.min(x.v,left);x.v-=q;left-=q}})}
+      return{mo:mo,it:it,ok:mo<600}};
+    var av=sim(function(a,b){return b.r-a.r}),sn=sim(function(a,b){return a.v-b.v});
+    o.push(T("Сар бүр өрөнд зарцуулах дүн: ","Айына қарызға бағыттайтын сома: ")+M(B)+" ("+T("хадгаламж эсвэл орлогын 20%","жинақ не кірістің 20%")+")","");
+    if(!av.ok)o.push("⚠️ "+T("Энэ дүн хүүг ч хаахгүй — өсөлтийг нэмэх шаардлагатай","Бұл сома пайызды да жаппайды — соманы арттыру керек"));
+    else{o.push("🏔 "+T("Эхлээд өндөр хүүтэйг (avalanche): ","Алдымен жоғары пайыз (avalanche): ")+av.mo+T(" сар, нийт хүү "," ай, жалпы пайыз ")+M(av.it));o.push("⛄ "+T("Эхлээд бага үлдэгдэлтэй (snowball): ","Алдымен кіші қалдық (snowball): ")+sn.mo+T(" сар, нийт хүү "," ай, жалпы пайыз ")+M(sn.it));
+      o.push("",T("Avalanche хэмнэлт: ","Avalanche үнемі: ")+M(Math.max(0,sn.it-av.it)))}
+    showText("💳",o.join("\n"));return}}
+function herdForecast(Y){
+  var H=herdSum(Y),G=.05,ZUD=.25,cl=function(x,a,b){return Math.max(a,Math.min(b,x))},M=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")+" ₮"};
+  var sp=H.rows.filter(function(r){return r.close>0&&r.pC>0});if(!sp.length)return T("Эхлээд малын тоо болон үнийг оруулна уу.","Алдымен мал санын мен бағасын енгізіңіз.");
+  var heads=H.rows.reduce(function(a,r){return a+(r.open+r.close)/2},0),cph=heads>0?H.cost/heads:0,est=false;
+  var pars=sp.map(function(r){var ok=r.open>0;if(!ok)est=true;return{r:r,b:ok?cl(r.born/r.open,0,1):.35,m:ok?cl(r.died/(r.open+r.born+r.bought+r.st),0,.6):.05,s:ok?cl(r.sold/r.open,0,.8):.15}});
+  var o=["🔮 "+T("Малын таамаг · ","Мал болжамы · ")+Y+" "+T("оны өгөгдлөөс","жыл дерегінен"),T("Үнийн өсөлт ","Баға өсімі ")+(G*100)+T("%/жил (таамаг) · зудын жилд хорогдол ","%/жыл (жорамал) · зуд жылы өлім ")+(ZUD*100)+"% (жорамал)"];
+  if(est)o.push("⚠️ "+T("Зарим мал өмнөх жилийн тоо байхгүй тул дундаж утга ашиглав (төл 35%, хорогдол 5%, зарлага 15%).","Кейбір малда өткен жыл саны жоқ, сондықтан орташа мәндер алынды (төл 35%, өлім 5%, сату 15%)."));
+  var sc=[[T("Хэвийн","Қалыпты"),0],[T("Зуд (2-р жил)","Зуд (2-жыл)"),1],[T("Сайн жил","Жақсы жыл"),2]];
+  sc.forEach(function(s){
+    var ser=[],cum=0;
+    pars.forEach(function(P,k){var hd=P.r.close,pr=P.r.pC;
+      for(var t=1;t<=5;t++){var b=P.b,m=P.m,sl=P.s;if(s[1]===1&&t===2)m=Math.max(m,ZUD);if(s[1]===2){b=Math.min(1,b*1.1);m=m*.7}
+        var nh=hd*(1+b-m-sl),p2=pr*Math.pow(1+G,t),rev=hd*sl*p2,cost=cph*(hd+nh)/2;
+        ser[t]=ser[t]||{h:0,v:0,net:0};ser[t].h+=nh;ser[t].v+=nh*p2;ser[t].net+=rev-cost;hd=nh}});
+    o.push("");o.push("— "+s[0]);var run=0;
+    for(var t=1;t<=5;t++){run+=ser[t].net;if(t===1||t===3||t===5)o.push("  "+t+T(" жил"," жыл")+": "+Math.round(ser[t].h)+" "+T("толгой","бас")+" · "+T("үнэ ","құн ")+M(ser[t].v)+" · "+T("бэлэн мөнгө (хуримтлагдсан) ","қолма-қол (жиналған) ")+M(run))}
+    if(s[1]===1){var y1=ser[1].h,rec=null;for(var t2=3;t2<=5;t2++)if(ser[t2].h>=y1){rec=t2;break}o.push("  "+(rec?T("Зудын дараа 1-р жилийн тоонд ","Зуттан кейін 1-жыл санына ")+rec+T("-р жилд хүрнэ","-жылы жетеді"):T("5 жилд зудын өмнөх тоонд хүрэхгүй — тэжээлийн нөөц чухал","5 жылда зуд алдындағы санға жетпейді — азық қоры маңызды")))}});
+  o.push("");o.push("ℹ️ "+T("Томьёо: тоо(t) = тоо(t−1) × (1 + төл − хорогдол − зарлага); үнэ × (1+өсөлт)^t; зардал = 1 толгойн зардал × дундаж тоо.","Формула: саны(t) = саны(t−1) × (1 + төл − өлім − сату); құн × (1+өсім)^t; шығын = 1 бастың шығыны × орташа саны."));return o.join("\n")}
+function stockModel(h){
+  var cl=function(x,a,b){return Math.max(a,Math.min(b,x))},st=histStats(h),f=h.fund||{},p=h.p,R=S.rreq||.2,eps=h.e>0?h.e:null,bv=h.v>0?h.v:null,d=h.d>0?h.d:0,dk=(h.d!=null&&h.d!=="");
+  var roe=(f.netIncome&&f.equity>0)?f.netIncome/f.equity:(eps&&bv?eps/bv:null),pay=(eps&&d)?d/eps:(d>0?null:0);
+  var g=roe!=null?cl(roe*(1-(pay==null?.5:cl(pay,0,1))),-.05,.15):null,y=p>0?d/p:0,er=g!=null?y+g:y,fair=null;
+  if(g!=null&&R>g){if(d>0)fair=d*(1+g)/(R-g);else if(eps)fair=eps/R}
+  var ey=eps&&p>0?eps/p:null,known=(ey!=null?1:0)+(dk?1:0)+(roe!=null?1:0)+(st?1:0);
+  var sc=(ey!=null?30*cl(ey/R,0,1):15)+(dk?20*cl(y/.08,0,1):10)+(roe!=null?20*cl(roe/.2,0,1):10)+(st?(function(){var sc=st.n>=200?.3:(st.n>=40?.15:.1),mm=st.n>=200?st.r12m:(st.n>=40?st.r3m:st.r1m);return 15*cl((mm+sc)/(2*sc),0,1)})():7.5)+(st?15*(1-cl(st.vol/.6,0,1)):7.5);
+  return{score:sc,verdict:sc>=65?"🟢":sc>=45?"🟡":"🔴",er:er,y:y,g:g,roe:roe,fair:fair,margin:fair?fair/p-1:null,pe:eps?p/eps:null,pb:bv?p/bv:null,known:known,st:st}}
+function stockLine(h){if(!(h.p>0))return[];var m=stockModel(h);
+  var tip=(!h.fund&&!h.e&&!h.d)?["ℹ️ "+T("EPS, ногдол ашиг алга — карт дээр дарж mse.mn холбоосыг оруулбал автоматаар татна.","EPS, дивиденд жоқ — картаны басып mse.mn сілтемесін қоссаңыз автоматты тартады.")]:[];
+  if(h.e>0&&h.d>h.e)tip.push("⚠️ "+T("Ногдол ашиг нь ашгаас их — тогтвортой биш байж болно (өгөгдлийн хугацааг шалга).","Дивиденд пайдадан көп — тұрақсыз болуы мүмкін (дерек кезеңін тексеріңіз)."));
+  return tip.concat(["🧠 "+T("Оноо ","Балл ")+Math.round(m.score)+"/100 "+m.verdict+" · "+T("өгөөж ≈ ","күтілетін кіріс ≈ ")+pc(m.er)+(m.fair?" · "+T("зөв үнэ ","әділ баға ")+m.fair.toFixed(1)+" ("+pc(m.margin)+")":"")+" · "+T("өгөгдөл ","дерек ")+m.known+"/4"])}
+function stockRankText(){
+  var L=S.inv.filter(function(h){return h.p>0}).map(function(h){return{h:h,m:stockModel(h)}}).sort(function(a,b){return b.m.score-a.m.score});
+  if(!L.length)return T("Эхлээд хувьцаа нэмнэ үү (MSE Top-20-оос сонгоод 🔄 дарна).","Алдымен акция қосыңыз (MSE Top-20-дан таңдап 🔄 басыңыз).");
+  var o=["🏆 "+T("Хувьцааны эрэмбэ (0–100)","Акциялар рейтингі (0–100)"),T("Шаардлагатай өгөөж r = ","Талап етілетін кіріс r = ")+Math.round((S.rreq||.2)*100)+"%",""];
+  L.forEach(function(x,i){var m=x.m;o.push((i+1)+". "+x.h.t+" "+m.verdict+" "+Math.round(m.score)+" · "+T("өгөөж ","кіріс ")+pc(m.er)+" ("+T("ногдол ","дивид ")+(m.y*100).toFixed(1)+"% + "+T("өсөлт ","өсім ")+(m.g!=null?(m.g*100).toFixed(1)+"%":"?")+")"+(m.fair?" · "+T("зөв үнэ ","әділ баға ")+m.fair.toFixed(1)+" vs "+x.h.p:"")+(m.pe?" · P/E "+m.pe.toFixed(1):"")+(m.pb?" · P/B "+m.pb.toFixed(2):"")+" · "+T("өгөгдөл ","дерек ")+m.known+"/4")});
+  var ok=L.filter(function(x){return x.m.score>=45});
+  if(ok.length){var w=ok.map(function(x){return x.m.score}),t0=w.reduce(function(a,b){return a+b},0);w=w.map(function(v){return v/t0});
+    for(var k=0;k<3;k++){var ex=0,fr=0;w=w.map(function(v){if(v>.4){ex+=v-.4;return .4}fr+=v;return v});if(ex>0&&fr>0)w=w.map(function(v){return v<.4?v+ex*v/fr:v})}
+    o.push("",T("Сургалтын жишээ хуваарилалт (нэг хувьцаа ≤40%):","Оқу үлгісі бойынша бөлу (бір акция ≤40%):"));ok.forEach(function(x,i){o.push("• "+x.h.t+" "+Math.round(w[i]*100)+"%")});
+    var rest=1-w.reduce(function(a,b){return a+b},0);if(rest>.01)o.push("• "+T("Мөнгө/хадгаламж ","Қолма-қол/депозит ")+Math.round(rest*100)+"%")}
+  o.push("",T("Арга: оноо = үнэ (30: EPS/үнэ ÷ r) + ногдол ашиг (20: өгөөж ÷ 8%) + чанар (20: ROE ÷ 20%) + импульс (15) + эрсдэл (15). Өгөгдөлгүй хүчин зүйл хагас оноо авна. Зөв үнэ = D×(1+g)/(r−g), g = ROE × (1−ногдол ашгийн хувь), −5%…15%.","Әдіс: балл = баға (30: EPS/баға ÷ r) + дивиденд (20: кіріс ÷ 8%) + сапа (20: ROE ÷ 20%) + импульс (15) + тәуекел (15). Деректі жоқ фактор жартылай балл алады. Әділ баға = D×(1+g)/(r−g), g = ROE × (1−дивиденд үлесі), −5%…15%."),T("Кепіл биш, оюу мэдээлэл.","Кепіл емес, оқу мақсатындағы талдау."));return o.join("\n")}
+function invNotes(h){
+  var o=[],ret=h.b>0?(h.p-h.b)/h.b*100:0,y=h.p>0&&h.d?h.d/h.p*100:0,pe=h.e>0?h.p/h.e:null,pb=h.v>0?h.p/h.v:null;
+  if(pe!=null)o.push("P/E = "+h.p+" ÷ "+h.e+" = "+pe.toFixed(1)+(pe<5?" — "+T("хямд харагдаж байна, шалтгааныг шалга","арзан көрінеді, себебін тексеріңіз"):pe>25?" — "+T("үнэтэй","қымбат"):" — "+T("дунд","орташа")));
+  else if(h.e!=null&&h.e<=0&&h.e!==undefined&&h.e!=="")o.push("EPS ≤ 0 — "+T("ашиггүй, эрсдэл өндөр","пайда жоқ, тәуекел жоғары"));
+  if(pb!=null)o.push("P/B = "+pb.toFixed(2)+(pb<1?" — "+T("номын үнээс доогуур","кітаптық құннан төмен"):""));
+  o.push(T("Ногдол ашгийн өгөөж ","Дивиденд табыстылығы ")+y.toFixed(1)+"%"+(y>=5?" 👍":y===0?" — "+T("ногдол ашиг байхгүй","дивиденд жоқ"):""));
+  o.push(T("Авсан цагаасаа ","Сатып алғаннан бері ")+(ret>=0?"+":"")+ret.toFixed(1)+"%");
+  var st=histStats(h);if(st)o.push(T("Түүх: 1с ","Тарих: 1а ")+pc(st.r1m)+" · 3с "+pc(st.r3m)+" · 12с "+pc(st.r12m)+" · "+T("хэлбэлзэл ","тербеліс ")+(st.vol*100).toFixed(0)+"% · "+T("хамгийн их уналт ","ең үлкен құлау ")+pc(st.dd));
+  if(h.hi&&h.lo&&h.hi>h.lo)o.push(T("52 долоо хоног: ","52 апта: ")+h.lo+" – "+h.hi+" ("+T("одоо диапазоны ","қазір аралықтың ")+Math.round((h.p-h.lo)/(h.hi-h.lo)*100)+"%)");
+  var f=h.fund;if(f){var M=function(x){return Math.abs(x)>=1e9?(x/1e9).toFixed(1)+T(" тэрбум"," млрд"):Math.round(x/1e6)+T(" сая"," млн")};
+    o.push(T("Санхүү: цэвэр ашиг ","Қаржы: таза пайда ")+M(f.netIncome||0)+" · "+T("өр/актив ","қарыз/актив ")+(f.assets?Math.round((f.liabilities||0)/f.assets*100):0)+"%"+(f.equity>0&&f.netIncome?" · ROE "+(f.netIncome/f.equity*100).toFixed(1)+"%":"")+(h.e>0&&h.d?" · "+T("ногдол ашгийн харьцаа ","дивиденд үлесі ")+Math.round(h.d/h.e*100)+"%":""));
+    if(f.assets&&(f.liabilities||0)/f.assets>.85)o.push("ℹ️ "+T("Өр/актив өндөр — банк, санхүүгийн компанид энэ хэвийн байж болно.","Қарыз/актив жоғары — банк пен қаржы компанияларында бұл қалыпты болуы мүмкін."))}
+  return o}
+function renderInv(mn){
+  if(S.inv.length&&(!window.__autoAt||Date.now()-window.__autoAt>1800e3)){window.__autoAt=Date.now();setTimeout(function(){invUpdate(true)},50)}
+  var n=[],R=function(x){return fmt(Math.round(x))},tv=0,tc=0,td=0;
+  S.inv.forEach(function(h){tv+=h.q*h.p;tc+=h.q*h.b;td+=h.q*(h.d||0)});
+  var pnl=tv-tc,ret=tc>0?pnl/tc*100:0;
+  n.push(el("div",{className:"hero"+(pnl<0?" neg":"")},[el("div",{className:"k"},T("ХУВЬЦААНЫ ПОРТФОЛИО","АКЦИЯ ПОРТФЕЛІ")),el("div",{className:"v"},R(tv)),el("div",{className:"d",style:{paddingBottom:"14px"}},(pnl>=0?"▲ +":"▼ ")+R(pnl)+" ("+(ret>=0?"+":"")+ret.toFixed(1)+"%) · "+T("ногдол ашиг/жил ","дивиденд/жыл ")+R(td))]));
+  n.push(el("div",{className:"qa",style:{gridTemplateColumns:"repeat(3,1fr)"}},[["＋",T("Хувьцаа","Акция"),function(){invSheet()}],["🔄","MSE",invUpdate],["🌐","mse.mn",function(){window.open("https://mse.mn/en","_blank")}]].map(function(a){return el("button",{onClick:a[2]},[el("b",{},a[0]),a[1]])})));
+  n.push(btn("📡 "+T("MSE зах зээлийг автоматаар скан хийх","MSE нарығын автоматты сканерлеу"),"btn-acc",mseScan));
+  if(window.__mk)n.push(el("div",{className:"chips",style:{justifyContent:"center",marginTop:0}},[el("span",{className:"muted"},T("Сүүлийн скан: ","Соңғы скан: ")+new Date(window.__mk.ts).toLocaleString().slice(0,16)),el("button",{className:"chip",onClick:invTop},"⭐ "+T("Топ-5-г дагах","Топ-5-ті бақылау"))]));
+  if(!S.inv.length)n.push(btn("⚡ "+T("KHAN (MSE) жишээ нэмэх","KHAN (MSE) мысалын қосу"),"",invQuick));
+  n.push(el("div",{className:"chips",style:{justifyContent:"center",marginTop:0}},[el("button",{className:"chip",onClick:rSheet},"r = "+Math.round((S.rreq||.2)*100)+"% ✎"),el("button",{className:"chip",onClick:function(){showText("🏆",stockRankText())}},"🏆 "+T("Эрэмбэ","Рейтинг"))]));
+  if(!S.inv.length)n.push(card([el("div",{className:"muted",style:{lineHeight:"1.8"}},T("Хувьцааг нэмээд MSE ID оруулбал үнийг MSE-ээс автоматаар шинэчилнэ (mse.mn/en/company/ID).","Акцияны MSE ID-сін қоссаңыз, баға MSE-ден автоматты жаңарады (mse.mn/en/company/ID).")+"\n"+T("Үнэ, ногдол ашгийг гараар ч оруулж болно.","Баға мен дивидендті қолмен де жазуға болады."))],{whiteSpace:"pre-line"}));
+  var mxw=0;
+  S.inv.forEach(function(h){var v=h.q*h.p,w=tv>0?v/tv*100:0;if(w>mxw)mxw=w;var hp=h.prev>0?(h.p-h.prev)/h.prev*100:null;
+    n.push(card([el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"},onClick:function(){invSheet(h)}},[el("div",{},[el("div",{style:{fontSize:"14px",fontWeight:"800"}},h.t+(h.mid?" · MSE #"+h.mid:"")),el("div",{className:"muted"},h.q+" × "+h.p+(hp!=null?" ("+(hp>=0?"+":"")+hp.toFixed(2)+"% "+T("өдөр","күн")+")":"")+(h.ts?" · "+new Date(h.ts).toLocaleTimeString().slice(0,5):""))]),el("div",{style:{textAlign:"right"}},[el("b",{style:{fontSize:"14px"}},R(v)),el("div",{style:{fontSize:"11px",fontWeight:"700",color:h.p>=h.b?"#39C98A":"#F06B72"}},(h.p>=h.b?"+":"")+R(h.q*(h.p-h.b)))])]),
+      el("div",{className:"goal-bar"},[el("i",{style:{width:Math.min(100,w)+"%"}})]),el("div",{className:"muted"},T("Портфолио доторх хувь ","Портфельдегі үлесі ")+w.toFixed(1)+"%"),
+      el("div",{className:"insight",style:{lineHeight:"1.8"}},stockLine(h).concat(invNotes(h)).join("\n")),
+      el("button",{className:"chip",style:{marginRight:"8px"},onClick:function(){proFeat(function(){showText("🔮 "+h.t,invForecast(h))})}},"🔮 "+T("Таамаг · PRO","Болжам · PRO")),
+      el("button",{className:"chip x",onClick:function(){if(confirm(T("Устгах уу?","Өшіру керек пе?"))){S.inv=S.inv.filter(function(y){return y.id!==h.id});persist();render()}}},"✕ "+T("Устгах","Өшіру"))]))});
+  if(mxw>40)n.push(el("div",{className:"insight",style:{margin:0}},"⚠️ "+T("Нэг хувьцаа портфолиогийн ","Бір акция портфельдің ")+mxw.toFixed(0)+T("%-ийг эзэлж байна — төвлөрлийн эрсдэл өндөр."," % құрайды — шоғырлану тәуекелі жоғары.")));
+  if(S.inv.length)n.push(btn("🧪 "+T("Хүнд үеийн шалгалт · PRO","Қиын кез сынағы · PRO"),"",function(){proFeat(function(){showText("🧪",stressText())})},{background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.12)"}));
+  n.push(btn("🧠 "+T("Хувьцааны ухаалаг эрэмбэ","Акциялардың ақылды рейтингі"),"btn-acc",function(){smartRun("stocks")}));
+  n.push(el("div",{className:"muted",style:{lineHeight:"1.7",textAlign:"center"}},"ℹ️ "+T("Энэ нь хөрөнгө оруулалтын зөвлөгөө биш. Үнэ баталгаагүй, өгөгдөл хоцрогдох боломжтой. Шийдвэрээ лицензтэй зуучлагчтай шалгаарай.","Бұл инвестициялық кеңес емес. Баға кепілсіз, дерек кешігуі мүмкін. Шешім алдында лицензиялы брокермен тексеріңіз.")));
+  return n}
+function barChart(data){
+  var ns="http://www.w3.org/2000/svg",W=320,H=130,svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+(H+16));svg.style.cssText="width:100%;display:block";
+  var mx=Math.max.apply(null,data.map(function(d){return Math.max(d.inc,d.exp)}).concat([1])),bw=W/data.length;
+  data.forEach(function(d,i){[[d.inc,"#39C98A",0],[d.exp,"#F06B72",1]].forEach(function(b){
+    var h=Math.max(b[0]>0?2:0,b[0]/mx*(H-6)),r=document.createElementNS(ns,"rect");r.setAttribute("x",i*bw+bw*.12+b[2]*bw*.38);r.setAttribute("y",H-h);r.setAttribute("width",bw*.36);r.setAttribute("height",h);r.setAttribute("rx",2);r.setAttribute("fill",b[1]);r.setAttribute("opacity",d.has?"1":".15");svg.appendChild(r)});
+    var t=document.createElementNS(ns,"text");t.setAttribute("x",i*bw+bw/2);t.setAttribute("y",H+12);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","9");t.setAttribute("fill","#9299A8");t.textContent=d.mo.slice(5);svg.appendChild(t)});
+  return svg}
+function exportBackup(){var b=new Blob([JSON.stringify({v:1,uid:S.user.uid,data:getUserData(S.user.uid)})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="akcha-backup-"+TODAY+".json";document.body.appendChild(a);a.click();document.body.removeChild(a)}
+function importBackup(){var f=document.createElement("input");f.type="file";f.accept=".json,application/json";f.onchange=function(){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.data||!Array.isArray(o.data.exps))throw 0;if(!confirm(T("Одоогийн өгөгдлийг солих уу?","Қазіргі деректер ауыстырылсын ба?")))return;saveUserData(S.user.uid,o.data);setState(userState(S.user.uid,{name:S.user.name}))}catch(e){alert(T("Файл буруу","Файл дұрыс емес"))}};r.readAsText(f.files[0])};f.click()}
+
+// ═══════════════════════════════════════════════════════
+// DOM HELPERS
+// ═══════════════════════════════════════════════════════
+function flat(a){return[].concat(a).reduce(function(r,x){return r.concat(Array.isArray(x)?flat(x):[x])},[])}
+function fmtN(v){var d=String(v||"").replace(/\D/g,"");return d?Number(d).toLocaleString("en-US").replace(/,/g," "):""}
+function el(tag,attrs,children){
+  var e=document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){
+    if(k==="className") e.className=attrs[k];
+    else if(k==="style") Object.assign(e.style,attrs[k]);
+    else if(k.slice(0,2)==="on") e.addEventListener(k.slice(2).toLowerCase(),attrs[k]);
+    else if(k==="htmlFor") e.htmlFor=attrs[k];
+    else e.setAttribute(k,attrs[k]);
+  });
+  if(children) flat(children).forEach(function(c){
+    if(c===null||c===undefined) return;
+    if(typeof c==="string"||typeof c==="number") e.appendChild(document.createTextNode(String(c)));
+    else e.appendChild(c);
+  });
+  return e;
+}
+function div(cls,children,style){
+  return el("div",{className:cls||"",style:style||{}},children);
+}
+function span(txt,style){return el("span",{style:style||{}},txt)}
+function btn(txt,cls,onClick,style){
+  return el("button",{className:"btn "+(cls||""),style:style||{},onClick:onClick},txt);
+}
+function inp(type,val,placeholder,onInput,style,extra){
+  var attrs=Object.assign({type:type||"text",value:val||"",placeholder:placeholder||"",
+    className:"inp",style:style||{}},extra||{});
+  var e=el("input",attrs);
+  if(onInput) e.addEventListener("input",function(){onInput(e.value)});
+  return e;
+}
+function card(children,extraStyle){
+  return el("div",{className:"card",style:extraStyle||{}},children);
+}
+
+// ═══════════════════════════════════════════════════════
+// MINI CHARTS (순수 SVG)
+// ═══════════════════════════════════════════════════════
+function miniPie(data,size){
+  size=size||130;
+  if(!data||!data.length) return div("");
+  var total=data.reduce(function(s,d){return s+d.v},0)||1;
+  var cx=size/2,cy=size/2,r=size*.38,ir=size*.22;
+  var angle=-Math.PI/2;
+  var ns="http://www.w3.org/2000/svg";
+  var svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 "+size+" "+size);
+  svg.style.width=size+"px"; svg.style.height=size+"px";
+  data.forEach(function(d){
+    var a=(d.v/total)*Math.PI*2;
+    var x1=cx+r*Math.cos(angle),y1=cy+r*Math.sin(angle);
+    angle+=a;
+    var x2=cx+r*Math.cos(angle),y2=cy+r*Math.sin(angle);
+    var ix1=cx+ir*Math.cos(angle-a),iy1=cy+ir*Math.sin(angle-a);
+    var ix2=cx+ir*Math.cos(angle),iy2=cy+ir*Math.sin(angle);
+    var lg=a>Math.PI?1:0;
+    var path=document.createElementNS(ns,"path");
+    path.setAttribute("d","M"+x1+","+y1+" A"+r+","+r+" 0 "+lg+",1 "+x2+","+y2+" L"+ix2+","+iy2+" A"+ir+","+ir+" 0 "+lg+",0 "+ix1+","+iy1+" Z");
+    path.setAttribute("fill",d.col);
+    path.setAttribute("stroke","#0d0d14");
+    path.setAttribute("stroke-width","1");
+    svg.appendChild(path);
+  });
+  return svg;
+}
+
+function miniBar(data,height){
+  height=height||100;
+  if(!data||!data.length) return div("");
+  var max=Math.max.apply(null,data.map(function(d){return d.v}))||1;
+  var wrap=div("bar-wrap",[]);
+  wrap.style.height=(height+20)+"px";
+  data.forEach(function(d,i){
+    var pct=d.v/max;
+    var bh=Math.max(4,Math.round(pct*height));
+    var hue=155+i*18;
+    var item=div("bar-item",[]);
+    item.style.height=bh+"px";
+    item.style.background="hsl("+hue+",65%,55%)";
+    item.style.position="relative";
+    item.style.alignSelf="flex-end";
+    var lbl=document.createElement("div");
+    lbl.style.cssText="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:rgba(255,255,255,.4);white-space:nowrap";
+    lbl.textContent=d.l;
+    item.appendChild(lbl);
+    if(d.mo){item.style.cursor="pointer";item.addEventListener("click",function(){S.month=d.mo;S.tab="dash";render();window.scrollTo(0,0)})}
+    wrap.appendChild(item);
+  });
+  return wrap;
+}
+
+// ═══════════════════════════════════════════════════════
+// WELCOME SCREEN
+// ═══════════════════════════════════════════════════════
+function renderWelcome(){
+  var mn=S.lg==="mn";
+  return div("screen",[
+    // Lang
+    el("div",{style:{display:"flex",gap:"8px",marginBottom:"28px"}},[
+      ["mn","🇲🇳 MN"],["kz","🇰🇿 KZ"]
+    ].map(function(l){
+      return el("button",{
+        className:"pill"+(S.lg===l[0]?" on":""),
+        onClick:function(){setState({lg:l[0]})}
+      },l[1]);
+    })),
+    // Logo
+    div("",null,{textAlign:"center",marginBottom:"28px"})
+    ,
+    el("div",{style:{textAlign:"center",marginBottom:"28px"}},[
+      div("",["💰"],{fontSize:"52px",marginBottom:"10px"}),
+      div("",mn?"Мөнгөний Дэвтэр":"Ақша Дәптер",{fontSize:"22px",fontWeight:"900",marginBottom:"4px"}),
+      div("","PERSONAL FINANCE · v1.0",{fontSize:"11px",color:"rgba(255,255,255,.4)",letterSpacing:"2px"}),
+    ]),
+    // Buttons
+    el("div",{style:{width:"100%",maxWidth:"340px",display:"flex",flexDirection:"column",gap:"10px"}},[
+      card([
+        div("muted",mn?"Бүгдийг устгаж эхлэх":"Барлығын тазартып бастау",{marginBottom:"8px"}),
+        btn("🗑 "+(mn?"Бүгдийг устгаж эхлэх":"Тазартып бастау"),"btn-red",function(){
+          setState({exps:[],scr:"login"});
+        },{width:"100%"}),
+      ]),
+      card([
+        btn("▶ "+(mn?"Демо өгөгдлөөр эхлэх":"Демо деректермен бастау"),"btn-acc",function(){
+          setState({exps:DEMO.map(function(e){return Object.assign({},e)}),scr:"app"});
+        },{width:"100%"}),
+      ]),
+      card([
+        btn("🔐 "+(mn?"Нэвтрэх / Бүртгүүлэх":"Кіру / Тіркелу"),"",function(){
+          setState({scr:"login"});
+        },{width:"100%",background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.14)"}),
+      ]),
+      card([
+        div("",["📲 "+(mn?"Апп болгон суулгах":"Қосымша ретінде орнату")],{fontSize:"12px",fontWeight:"700",color:"rgba(255,255,255,.5)",marginBottom:"7px"}),
+        div("",["📱 "+(mn?"Safari → Хуваалцах → Нүүр дэлгэцэнд":"Safari → Бөлісу → Басты экранға")],{fontSize:"10px",color:"rgba(255,255,255,.4)",lineHeight:"1.9"}),
+        div("",["🤖 "+(mn?"Chrome → Цэс → Нүүр дэлгэцэнд":"Chrome → Мәзір → Басты экранға")],{fontSize:"10px",color:"rgba(255,255,255,.4)"}),
+      ]),
+    ]),
+    div("",["🇲🇳 Mongolia · 2026"],{fontSize:"9px",color:"rgba(255,255,255,.2)",marginTop:"16px"}),
+  ]);
+}
+
+// ═══════════════════════════════════════════════════════
+// LOGIN SCREEN
+// ═══════════════════════════════════════════════════════
+function renderLogin(){
+  var mn=S.lg==="mn";
+  var users=getUsers();
+  var registered=Object.values(users);
+
+  var nameInp=inp("text",S.aName,mn?"Нэрээ оруулна уу":"Атыңызды жазыңыз",function(v){S.aName=v});
+  var pinInp=inp("password",S.aPin,"••••",function(v){S.aPin=v.replace(/\D/g,"").slice(0,4)},
+    {letterSpacing:"8px",textAlign:"center",fontSize:"20px"},{inputMode:"numeric",maxLength:"4"});
+  var pin2Inp=S.aMode==="register"?
+    inp("password",S.aPin2,"••••",function(v){S.aPin2=v.replace(/\D/g,"").slice(0,4)},
+      {letterSpacing:"8px",textAlign:"center",fontSize:"20px"},{inputMode:"numeric",maxLength:"4"}):null;
+
+  function doAuth(){
+    var name=S.aName.trim(), pin=S.aPin.trim();
+    if(name.length<2){setState({aErr:mn?"Нэр хэт богино":"Ат тым қысқа"});return;}
+    if(!/^\d{4}$/.test(pin)){setState({aErr:mn?"PIN яг 4 тоо":"PIN дәл 4 сан"});return;}
+    S.aBusy=true; S.aErr=""; render();
+    var uid=name.toLowerCase().replace(/\s+/g,"_");
+    var usrs=getUsers();
+    sha256(uid+":"+pin+":v1").then(function(ph){
+      if(S.aMode==="register"){
+        if(S.aPin2!==pin){setState({aErr:mn?"PIN таарахгүй":"PIN сәйкес емес",aBusy:false});return;}
+        if(usrs[uid]){setState({aErr:mn?"Энэ нэр бүртгэлтэй. «Нэвтрэх» сонго":"Бұл ат тіркелген. «Кіру» таңдаңыз",aBusy:false});return;}
+        usrs[uid]={name:name,ph:ph,at:Date.now()};
+        saveUsers(usrs);
+        saveUserData(uid,{exps:[],income:0});
+        setState(Object.assign(userState(uid,usrs[uid]),{scr:"app"}));
+      } else {
+        if(!usrs[uid]){setState({aErr:mn?"Хэрэглэгч олдсонгүй":"Пайдаланушы табылмады",aBusy:false});return;}
+        if(usrs[uid].ph!==ph){setState({aErr:mn?"PIN буруу":"PIN қате",aBusy:false});return;}
+        setState(Object.assign(userState(uid,usrs[uid]),{scr:"app"}));
+      }
+    });
+  }
+
+  nameInp.addEventListener("keydown",function(e){if(e.key==="Enter")doAuth()});
+  pinInp.addEventListener("keydown",function(e){if(e.key==="Enter")doAuth()});
+
+  var children=[
+    el("div",{style:{display:"flex",gap:"8px",marginBottom:"22px"}},[
+      ["mn","🇲🇳"],["kz","🇰🇿"]
+    ].map(function(l){
+      return el("button",{className:"pill"+(S.lg===l[0]?" on":""),onClick:function(){setState({lg:l[0]})}},l[1]);
+    })),
+    div("",["🔐"],{fontSize:"34px",marginBottom:"6px"}),
+    div("",S.aMode==="login"?(mn?"Нэвтрэх":"Кіру"):(mn?"Бүртгүүлэх":"Тіркелу"),{fontSize:"18px",fontWeight:"900",marginBottom:"4px"}),
+    div("muted",mn?"Таны өгөгдөл зөвхөн танд харагдана 🔐":"Деректеріңіз тек сізге көрінеді 🔐",{marginBottom:"20px"}),
+    card([
+      div("muted",mn?"Таны нэр":"Атыңыз",{marginBottom:"5px",fontSize:"11px"}),
+      nameInp,
+      div("",null,{height:"10px"}),
+      div("muted",mn?"4 оронтой PIN":"4 санды PIN",{marginBottom:"5px",fontSize:"11px"}),
+      pinInp,
+      pin2Inp?div("",null,{height:"10px"}):null,
+      pin2Inp?div("muted",mn?"PIN давтана уу":"PIN қайталаңыз",{marginBottom:"5px",fontSize:"11px"}):null,
+      pin2Inp,
+      S.aErr?div("err-box",S.aErr,{marginTop:"10px"}):null,
+      div("",null,{height:"10px"}),
+      btn(S.aBusy?"...":(S.aMode==="login"?"🔓 "+(mn?"Нэвтрэх":"Кіру"):"✅ "+(mn?"Бүртгүүлэх":"Тіркелу")),
+        S.aBusy?"":"btn-acc",doAuth,{width:"100%",marginBottom:"8px",opacity:S.aBusy?"0.5":"1"}),
+      btn(S.aMode==="login"?(mn?"Шинэ хэрэглэгч?":"Жаңа пайдаланушы?"):(mn?"Бүртгэлтэй юу?":"Тіркелгенсіз бе?"),
+        "",function(){setState({aMode:S.aMode==="login"?"register":"login",aErr:""})},
+        {width:"100%",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",color:"rgba(255,255,255,.5)"}),
+      registered.length>0&&S.aMode==="login"?div("",
+        [div("muted",mn?"Бүртгэлтэй хэрэглэгчид":"Тіркелген пайдаланушылар",{marginTop:"14px",marginBottom:"7px",borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:"12px"})]
+        .concat(registered.map(function(u){
+          return btn("👤 "+u.name,"",function(){
+            nameInp.value=u.name; S.aName=u.name; render();
+          },{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",
+            color:"rgba(255,255,255,.5)",fontSize:"11px",padding:"5px 10px",marginRight:"5px",marginBottom:"5px",width:"auto"});
+        }))):null,
+    ],{maxWidth:"340px",width:"100%"}),
+    btn("← "+(mn?"Буцах":"Артқа"),"",function(){setState({scr:"welcome"})},
+      {marginTop:"14px",background:"transparent",border:"1px solid rgba(255,255,255,.1)",
+       color:"rgba(255,255,255,.4)",width:"auto",padding:"7px 16px",borderRadius:"20px"}),
+  ].filter(Boolean);
+
+  return div("screen",children);
+}
+
+// ═══════════════════════════════════════════════════════
+// MAIN APP
+// ═══════════════════════════════════════════════════════
+function renderApp(){
+  var mn=S.lg==="mn";
+  MO=S.month||(!S.exps.length||S.exps.some(function(e){return(e.date||"").slice(0,7)===THIS_MONTH})?THIS_MONTH:S.exps.reduce(function(a,e){return(e.date||"")>a?e.date:a},"").slice(0,7));
+  DAYS=MO===THIS_MONTH?new Date().getDate():new Date(+MO.slice(0,4),+MO.slice(5,7),0).getDate();
+  EM=S.exps.filter(function(e){return(e.date||"").slice(0,7)===MO});INC=incomeFor(MO);
+  var m=calcMetrics(INC,EM);
+
+  // category data for charts
+  var catData=CATS.map(function(c){
+    return{name:catName(c,S.lg),v:EM.filter(function(e){return e.cat===c.id&&!e.isInc}).reduce(function(s,e){return s+e.amt},0),col:c.col};
+  }).filter(function(d){return d.v>0});
+
+  // monthly data
+  var byMonth={};
+  S.exps.forEach(function(e){
+    var mo=(e.date||"").slice(0,7); if(!mo) return;
+    if(!byMonth[mo]) byMonth[mo]={m:mo.slice(5),exp:0,inc:0};
+    if(e.isInc) byMonth[mo].inc+=e.amt;
+    else{ var cat=CATS.find(function(c){return c.id===e.cat}); if(!cat||!cat.saving) byMonth[mo].exp+=e.amt; }
+  });
+  var monthData=Object.values(byMonth).sort(function(a,b){return a.m.localeCompare(b.m)}).slice(-6);
+
+  // filtered
+  var filtExps=S.exps.filter(function(e){
+    if(!S.hFlt) return true;
+    if(S.hFlt==="3m"){var c=new Date();c.setMonth(c.getMonth()-3);return new Date(e.date)>=c;}
+    return (e.date||"").indexOf(S.hFlt)===0;
+  });
+
+  var TABS=[
+    {id:"dash",lbl:mn?"📊 Нүүр":"📊 Басты"},
+    {id:"add", lbl:mn?"➕ Нэмэх":"➕ Қосу"},
+    {id:"herd",lbl:mn?"🐑 Мал":"🐑 Мал"},
+    {id:"inv", lbl:mn?"📈 Хөрөнгө":"📈 Инвест"},
+    {id:"biz", lbl:"🏪 Бизнес"},
+    {id:"hist",lbl:mn?"📅 Түүх":"📅 Тарих"},
+    {id:"more",lbl:mn?"⋯ Бусад":"⋯ Тағы"},
+  ];
+
+  // ── Header
+  var header=el("div",{className:"header"},[
+    el("div",{style:{}},[
+      el("div",{style:{fontSize:"15px",fontWeight:"900"}},[
+        "💰 "+(mn?"Мөнгөний Дэвтэр":"Ақша Дәптер"),
+        S.proOn?el("span",{style:{marginLeft:"5px",fontSize:"9px",background:"#d97706",padding:"2px 6px",borderRadius:"6px",fontWeight:"800",verticalAlign:"middle"}},"PRO"):null,
+      ].filter(Boolean)),
+      S.user?el("div",{style:{fontSize:"10px",color:"rgba(255,255,255,.4)"}},"👤 "+S.user.name+" · 🔐"):null,
+    ].filter(Boolean)),
+    el("div",{style:{display:"flex",gap:"5px",alignItems:"center"}},[
+      el("button",{className:"pill"+(S.lg==="mn"?" on":""),onClick:function(){setState({lg:"mn"})}},["🇲🇳"]),
+      el("button",{className:"pill"+(S.lg==="kz"?" on":""),onClick:function(){setState({lg:"kz"})}},["🇰🇿"]),
+      el("button",{className:"pill"+(S.priv?" on":""),onClick:function(){S.priv=!S.priv;try{localStorage.setItem("ad_priv",S.priv?"1":"")}catch(e){}render()}},S.priv?"🙈":"👁"),
+      !S.proOn?el("button",{style:{padding:"5px 8px",borderRadius:"9px",border:"1px solid rgba(217,119,6,.4)",background:"rgba(217,119,6,.1)",color:"#fbbf24",fontSize:"10px",fontWeight:"700",cursor:"pointer"},onClick:function(){setState({showPro:true})}},"🔑"):null,
+      el("button",{style:{padding:"5px 8px",borderRadius:"9px",border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",color:"rgba(255,255,255,.5)",fontSize:"10px",cursor:"pointer"},onClick:function(){if(S.user)try{localStorage.removeItem("ad_sess")}catch(e){};S.user?setState({user:null,scr:"welcome",exps:DEMO.map(function(e){return Object.assign({},e)}),bank:null,advice:[],advShown:false}):setState({scr:"welcome"})}},
+        S.user?(mn?"Гарах":"Шығу"):"←"),
+    ].filter(Boolean)),
+  ]);
+
+  // ── Tabs
+  var tabsEl=el("div",{className:"tabs"},TABS.map(function(t){
+    var i=t.lbl.indexOf(" ");
+    return el("button",{className:"tab"+((S.tab===t.id||(t.id==="more"&&["bank","math","tips"].indexOf(S.tab)>=0))?" active":""),onClick:function(){setState({tab:t.id});window.scrollTo(0,0)}},
+      [el("span",{className:"ti"},t.lbl.slice(0,i)),el("span",{},t.lbl.slice(i+1))]);
+  }));
+
+  // ── PRO Modal
+  var proModal=null;
+  if(S.showPro){
+    var pcInp=inp("text",S.proCode,"PRO-XXXX",function(v){S.proCode=v.toUpperCase()},
+      {textAlign:"center",fontSize:"18px",fontWeight:"900",letterSpacing:"5px"},{maxLength:"8"});
+    proModal=el("div",{className:"modal-bg"},[
+      card([
+        div("",mn?"🔑 PRO код":"🔑 PRO код",{fontSize:"16px",fontWeight:"800",marginBottom:"4px"}),
+        div("muted","PRO-XXXX",{marginBottom:"10px"}),
+        pcInp,
+        S.proErr?div("err-box",S.proErr,{marginTop:"7px"}):null,
+        el("div",{style:{display:"flex",gap:"8px",marginTop:"10px"}},[
+          btn(mn?"Идэвхжүүлэх":"Белсендіру","btn-warn",function(){
+            if(!S.user){setState({proErr:mn?"Эхлээд нэвтэрнэ үү":"Алдымен кіріңіз"});return;}
+            var r=checkProCode(S.proCode,S.user.uid);
+            if(r.ok) setState({proOn:true,proErr:"",showPro:false,proCode:""});
+            else setState({proErr:r.err||"Алдаа"});
+          },{flex:"1"}),
+          btn(mn?"Хаах":"Жабу","",function(){setState({showPro:false,proErr:""})},
+            {flex:"1",background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.12)",color:"rgba(255,255,255,.5)"}),
+        ]),
+      ],{maxWidth:"290px",width:"100%"}),
+    ]);
+  }
+
+  // ── Content
+  var content=renderTabContent(mn,m,catData,monthData,filtExps);
+
+  return el("div",{id:"app2"},[
+    S.showPro?proModal:null,
+    header, tabsEl,
+    el("div",{style:{padding:"12px",display:"flex",flexDirection:"column",gap:"12px"}},content),
+  ].filter(Boolean));
+}
+
+// ═══════════════════════════════════════════════════════
+// TAB CONTENT
+// ═══════════════════════════════════════════════════════
+function renderTabContent(mn,m,catData,monthData,filtExps){
+  if(S.tab==="dash") return renderDash(mn,m,catData,monthData);
+  if(S.tab==="bank") return renderBank(mn);
+  if(S.tab==="add")  return renderAdd(mn);
+  if(S.tab==="hist") return renderHist(mn,m,monthData,filtExps);
+  if(S.tab==="math") return ledgerCards(mn).concat(renderMath(mn,m));
+  if(S.tab==="biz") return renderBiz(mn);
+  if(S.tab==="herd") return renderHerd(mn);
+  if(S.tab==="inv") return renderInv(mn);
+  if(S.tab==="more") return renderMore(mn);
+  if(S.tab==="tips") return renderTips(mn);
+  return [];
+}
+
+// ── DASHBOARD ──────────────────────────────────────────
+function renderDash(mn,m,catData,monthData){
+  var nodes=[];
+  // HERO: таза қалдық
+  var sr=INC>0?Math.round(m.saved/INC*100):0;
+  var base=hasInc(MO)?0:S.income,run=base,flow=[];
+  for(var dd=1;dd<=DAYS;dd++){var ds=MO+"-"+(dd<10?"0":"")+dd;EM.forEach(function(e){if(e.date!==ds)return;var c=CATS.find(function(x){return x.id===e.cat});if(e.isInc)run+=e.amt;else run-=e.amt});flow.push(run)}
+  if(flow.length<2)flow=[base,run];
+  var MN_=["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"];
+  var mlab=function(mo){var i=+mo.slice(5,7)-1;return mo.slice(0,4)+" · "+(mn?(i+1)+"-р сар":MN_[i])};
+  nodes.push(el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},[el("button",{className:"chip",onClick:function(){S.month=shiftMo(MO,-1);render()}},"‹"),el("b",{style:{fontSize:"14px"}},mlab(MO)),el("button",{className:"chip",onClick:function(){S.month=shiftMo(MO,1);render()}},"›")]));
+  var heroEl=el("div",{className:"hero",onClick:function(){sheet(T("Сарын орлого","Ай сайынғы табыс"),[{k:"i",num:1,label:"₮",val:S.income}],function(o){S.income=o.i;persist();render()})}},[
+    el("div",{className:"k"},(mn?"ҮЛДЭГДЭЛ":"ҚАЛДЫҚ")+" · "+mlab(MO).toUpperCase()),
+    (function(){var hv=el("div",{className:"v"},fmt(m.balance));if(!S.priv&&window.__hb!==undefined&&window.__hb!==m.balance){var t0=performance.now(),a=window.__hb,b=m.balance;(function st(t){var k=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-k,3);hv.textContent=fmt(Math.round(a+(b-a)*e2));if(k<1)requestAnimationFrame(st)})(t0)}window.__hb=m.balance;return hv})(),
+    el("div",{className:"d"},(sr>=20?"↑ ":"→ ")+(mn?"Хадгаламжид ":"Жинаққа ")+fmtS(m.saved)+"₮ ("+sr+"% · "+(mn?"зорилго 20%":"мақсат 20%")+")"),
+    el("div",{style:{fontSize:"11px",fontWeight:"700",opacity:".78",lineHeight:"1.5",paddingTop:"2px"}},T("Орлого ","Кіріс ")+fmtS(INC)+"₮"+(hasInc(MO)?T(" (бичлэг)"," (жазба)"):T(" (төлөвлөгөө)"," (жоспар)"))+" − "+T("Зарлага ","Шығыс ")+fmtS(m.spent)+"₮ − "+T("Хадгаламж ","Жинақ ")+fmtS(m.saved)+"₮ = "+T("Гарт үлдсэн ","Қолда қалды ")+fmtS(m.balance)+"₮"),
+    sparkline(flow,300,54),
+    el("div",{style:{fontSize:"10px",fontWeight:"700",opacity:".6",paddingBottom:"10px"}},"✎ "+T("Орлого өөрчлөхөд дар","Табысты өзгерту үшін басыңыз")),
+  ]);
+  nodes.push(heroEl);
+  nodes.push(el("div",{className:"qa"},[["＋",T("Орлого","Кіріс"),function(){S.form.inc=true;setState({tab:"add"})}],["−",T("Зарлага","Шығыс"),function(){S.form.inc=false;setState({tab:"add"})}],["🏦",T("Хөрөнгө","Актив"),function(){addItem("assets")}],["💳",T("Өр","Қарыз"),function(){addItem("debts")}]].map(function(a){return el("button",{onClick:a[2]},[el("b",{},a[0]),a[1]])})));
+  var ins=genAdvice(m,INC,S.lg)[0];
+  if(ins&&(INC>0||S.exps.length))nodes.push(card([el("div",{className:"muted",style:{letterSpacing:"2px",fontWeight:"800",fontSize:"10px"}},T("УХААЛАГ ШИНЖИЛГЭЭ","АҚЫЛДЫ ТАЛДАУ")),el("div",{style:{fontSize:"13px",fontWeight:"700",marginTop:"4px",color:ADVCOL[ins.type]}},ins.ic+" "+ins.title),el("div",{style:{fontSize:"12px",lineHeight:"1.7",marginTop:"3px"}},ins.text)]));
+  nodes.push(btn("🧠 "+T("Ухаалаг шинжилгээ","Ақылды талдау"),"btn-acc",function(){smartMenu()}));
+  var sA=S.assets.reduce(function(a,x){return a+x.v},0),sD=S.debts.reduce(function(a,x){return a+x.v},0),nw=sA-sD;
+  var nwc=[el("div",{className:"muted",style:{letterSpacing:"2px",fontWeight:"800",fontSize:"10px"}},T("ЦЭВЭР ХӨРӨНГӨ","ТАЗА БАЙЛЫҚ")),
+    el("div",{style:{fontSize:"28px",fontWeight:"900",letterSpacing:"-.5px",color:nw>=0?"#39C98A":"#F06B72"}},fmt(nw)),
+    el("div",{className:"muted"},T("Хөрөнгө ","Активтер ")+fmt(sA)+" − "+T("Өр ","Қарыздар ")+fmt(sD))];
+  [["assets",T("Хөрөнгө","Активтер")],["debts",T("Өр","Қарыздар")]].forEach(function(g){
+    var arr=S[g[0]].slice();if(g[0]==="debts")arr.sort(function(a,b){return b.r-a.r});
+    nwc.push(el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:"12px"}},[el("b",{style:{fontSize:"12px"}},g[1]),el("button",{className:"chip",onClick:function(){addItem(g[0])}},"+ "+T("Нэмэх","Қосу"))]));
+    if(!arr.length)nwc.push(el("div",{className:"muted",style:{padding:"6px 0"}},T("Одоохондоо алга","Әзірге жоқ")));
+    arr.forEach(function(x){nwc.push(el("div",{className:"row",style:{cursor:"pointer"},onClick:function(){addItem(g[0],x)}},[el("span",{style:{fontSize:"12px"}},x.n+(x.r?" · "+x.r+"%":"")),el("span",{style:{fontSize:"12px",fontWeight:"700",color:g[0]==="debts"?"#F06B72":"#39C98A"}},[fmt(x.v),el("button",{className:"xbtn",onClick:function(e){e.stopPropagation();if(confirm(T("Устгах уу?","Өшіру керек пе?"))){S[g[0]]=S[g[0]].filter(function(y){return y.id!==x.id});persist();render()}}},"✕")])]))});
+  });
+  var hk=Object.keys(S.nwh).sort();
+  if(hk.length>=2)nwc.push(el("div",{style:{marginTop:"10px"}},[el("div",{className:"muted"},T("Цэвэр хөрөнгийн өсөлт","Таза байлық динамикасы")),sparkline(hk.map(function(k){return S.nwh[k]}),300,50,"#C8A96B")]));
+  var intr=S.debts.reduce(function(a,x){return a+x.v*(x.r||0)/1200},0);
+  if(S.debts.length&&sD>0)nwc.push(el("div",{className:"muted",style:{marginTop:"8px"}},T("Сарын хүү ≈ ","Айына пайыз ≈ ")+fmt(Math.round(intr))+" · "+T("дундаж ","орташа ")+(intr*1200/sD).toFixed(1)+"% · "+T("жилд ","жылына ")+fmt(Math.round(intr*12))));
+  var td=S.debts.slice().sort(function(a,b){return b.r-a.r})[0];
+  if(td&&td.r>0)nwc.push(el("div",{className:"insight"},"💡 "+T("Хамгийн өндөр хүүтэй өрийг эхэлж төл: ","Ең жоғары пайызды алдымен жабыңыз: ")+td.n+" ("+td.r+"%)"));
+  nodes.push(card(nwc));
+  // Income input
+  var fm=function(n){return n?Number(n).toLocaleString("en-US").replace(/,/g," "):""};
+  var incBox=el("input",{type:"text",inputmode:"numeric",className:"inp big",placeholder:"0",value:fm(S.income)});
+  incBox.addEventListener("input",function(){var d=incBox.value.replace(/\D/g,"").slice(0,12);S.income=parseInt(d)||0;incBox.value=fm(d);persist();});
+  incBox.addEventListener("blur",function(){render()});
+  var chips=[[50000,"+50к"],[100000,"+100к"],[500000,"+500к"],[1000000,"+1 сая"]].map(function(c){
+    return el("button",{className:"chip",onPointerDown:function(e){e.preventDefault();S.income+=c[0];persist();render()}},c[1])});
+  chips.push(el("button",{className:"chip x",onPointerDown:function(e){e.preventDefault();S.income=0;persist();render()}},"✕ "+T("Цэвэрлэх","Тазалау")));
+  nodes.push(card([
+    div("muted",hasInc(MO)?T("Энэ сарын бодит орлого: ","Осы айдың нақты кірісі: ")+fmt(INC)+T(" (бичлэгээс)"," (жазбалардан)"):T("Сарын орлого (₮) — дарж бичнэ үү","Ай сайынғы табысыңыз (₮) — басып жазыңыз"),{marginBottom:"7px"}),
+    incBox, el("div",{className:"chips"},chips)]));
+
+  // 3 stats
+  nodes.push(el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"8px"}},[
+    {lbl:mn?"Орлого":"Кіріс",  v:fmtS(INC),  c:"#22c55e",ic:"💵"},
+    {lbl:mn?"Зарлага":"Шығыс", v:fmtS(m.spent),   c:"#ef4444",ic:"📤"},
+    {lbl:mn?"Үлдэгдэл":"Қалды",v:fmtS(m.balance), c:m.balance>=0?"#22c55e":"#ef4444",ic:m.balance>=0?"✅":"⚠️"},
+  ].map(function(x,i){
+    var cd=card([
+      el("div",{style:{fontSize:"18px",textAlign:"center"}},x.ic),
+      el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.45)",textAlign:"center",marginTop:"2px"}},x.lbl),
+      el("div",{style:{fontSize:"11px",fontWeight:"800",color:x.c,textAlign:"center",marginTop:"2px"}},x.v+"₮"),
+    ],{padding:"11px 7px",cursor:"pointer"});
+    cd.addEventListener("click",[function(){quickAdd("inc")},function(){quickAdd("exp")},incSheet][i]);return cd;
+  })));
+
+  // Health score
+  nodes.push(card([
+    el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"9px"}},[
+      el("div",{style:{fontSize:"13px",fontWeight:"700"}},mn?"Санхүүгийн эрүүл мэнд":"Қаржылық денсаулық"),
+      el("div",{style:{fontSize:"26px",fontWeight:"900",color:hCol(m.health)}},m.health+"/100"),
+    ]),
+    el("div",{style:{background:"rgba(255,255,255,.08)",borderRadius:"8px",height:"10px",overflow:"hidden",marginBottom:"6px"}},[
+      el("div",{style:{height:"100%",width:m.health+"%",background:hCol(m.health),borderRadius:"8px",transition:"width 1s ease"}}),
+    ]),
+    el("div",{style:{fontSize:"12px",color:hCol(m.health),fontWeight:"600",marginBottom:"14px"}},hLbl(m.health,S.lg)),
+    el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"7px"}},[
+      {lbl:mn?"Хэрэгцээ":"Қажеттілік",s:m.s50,id:fmt(Math.round(INC*.5))},
+      {lbl:mn?"Хүсэл":"Тілек",        s:m.s30,id:fmt(Math.round(INC*.3))},
+      {lbl:mn?"Хадгаламж":"Жинақ",    s:m.s20,id:fmt(Math.round(INC*.2))},
+    ].map(function(r,i){
+      return el("div",{onClick:function(){quickAdd(i==2?"sav":"exp",i==0?"food":"entertain")},style:{cursor:"pointer",background:"rgba(255,255,255,.03)",borderRadius:"10px",padding:"9px",textAlign:"center"}},[
+        el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.45)"}},r.lbl),
+        el("div",{style:{fontSize:"20px",fontWeight:"900",color:hCol(r.s)}},r.s+"%"),
+        el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.35)",marginTop:"2px"}},r.id),
+      ]);
+    })),
+  ]));
+
+  // Pie chart
+  if(catData.length>0){
+    var pieEl=miniPie(catData,125);
+    var legend=el("div",{style:{flex:"1",display:"flex",flexDirection:"column",gap:"5px"}},
+      catData.slice(0,6).map(function(c){
+        return el("div",{style:{display:"flex",alignItems:"center",gap:"5px",fontSize:"10px"}},[
+          el("div",{style:{width:"7px",height:"7px",borderRadius:"50%",background:c.col,flexShrink:"0"}}),
+          el("span",{style:{color:"rgba(255,255,255,.45)",flex:"1",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}},c.name),
+          el("b",{style:{color:"#f1f5f9"}},fmtS(c.v)+"₮"),
+        ]);
+      })
+    );
+    var tot=catData.reduce(function(a,c){return a+c.v},0);
+    var pw=el("div",{style:{position:"relative",width:"125px",height:"125px",flexShrink:"0"}},[pieEl,el("div",{style:{position:"absolute",inset:"0",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontSize:"13px",fontWeight:"900"}},[fmtS(tot)+"₮",el("span",{style:{fontSize:"8px",color:"rgba(255,255,255,.4)",fontWeight:"500"}},mn?"нийт":"барлығы")])]);
+    nodes.push(card([
+      el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"10px"}},[el("div",{style:{fontSize:"13px",fontWeight:"700"}},mn?"📊 Ангилал":"📊 Категориялар"),el("button",{className:"chip",onClick:function(){quickAdd("exp")}},"+ "+T("Зарлага","Шығыс"))]),
+      el("div",{style:{display:"flex",alignItems:"center",gap:"12px"}},[pw,legend]),
+    ]));
+  }
+
+  // Monthly bar
+  if(monthData.length>1){
+    nodes.push(card([
+      el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"8px"}},mn?"📅 Сарын зарлага":"📅 Ай шығысы"),
+      miniBar(monthData.map(function(d){return{l:d.m,v:d.exp,mo:d.m}}),90),
+    ]));
+  }
+
+  // AI Advice btn
+  nodes.push(btn("🤖 "+(mn?"Ухаалаг зөвлөгч — миний санхүүг шинжил":"Ақылды кеңесші — қаржымды талда"),
+    "btn-acc",function(){
+      var adv=genAdvice(m,INC,S.lg);
+      setState({advice:adv,advShown:true});
+    },{padding:"13px",fontSize:"13px"}));
+
+  // Advice cards
+  if(S.advShown) S.advice.forEach(function(a){
+    nodes.push(card([
+      el("div",{style:{display:"flex",gap:"9px",alignItems:"flex-start"}},[
+        el("span",{style:{fontSize:"20px",flexShrink:"0"}},a.ic),
+        el("div",{},[
+          el("div",{style:{fontSize:"13px",fontWeight:"700",color:ADVCOL[a.type],marginBottom:"4px"}},a.title),
+          el("div",{style:{fontSize:"12px",lineHeight:"1.7"}},a.text),
+        ]),
+      ]),
+    ],{background:ADVCOL[a.type]+"12",border:"1px solid "+ADVCOL[a.type]+"30"}));
+  });
+
+  // ДИНАМИКА 12 АЙ
+  var md=monthly(12,MO),dm=md.filter(function(x){return x.has});
+  if(dm.length){
+    var av=function(k){return dm.reduce(function(a,x){return a+x[k]},0)/dm.length},aI=av("inc"),aE=av("exp"),aS=av("sav");
+    nodes.push(card([el("div",{style:{fontSize:"13px",fontWeight:"700"}},"📈 "+T("12 сарын динамик","12 айлық динамика")),
+      el("div",{className:"muted",style:{marginBottom:"6px"}},[el("span",{style:{color:"#39C98A"}},"■ "+T("Орлого","Кіріс")+"  "),el("span",{style:{color:"#F06B72"}},"■ "+T("Зарлага","Шығыс"))]),
+      barChart(md),
+      el("div",{className:"muted",style:{margin:"10px 0 4px"}},T("Жилийн дундаж (","Жылдық орташа (")+dm.length+T(" сар)"," ай)")),
+      el("div",{className:"g2"},[[T("Орлого","Кіріс"),aI,"#39C98A"],[T("Зарлага","Шығыс"),aE,"#F06B72"],[T("Үлдэгдэл","Қалдық"),aI-aE-aS,aI-aE-aS>=0?"#39C98A":"#F06B72"]].map(function(k){return el("div",{className:"insight",style:{margin:0,textAlign:"center"}},[el("div",{className:"muted"},k[0]),el("b",{style:{color:k[2],fontSize:"12px"}},fmtS(Math.round(k[1]))+"₮")])})),
+      el("div",{className:"muted",style:{marginTop:"6px"}},T("Хадгаламж (дундаж сар): ","Жинақ (орташа ай): ")+fmt(Math.round(aS))+" · "+T("хадгаламжийн түвшин ","жинақ деңгейі ")+(aI>0?Math.round(aS/aI*100):0)+"%")]));
+  }
+  // МАУСЫМДЫҚ ТАБЫС
+  (function(){
+    var first=null;S.exps.forEach(function(e){if(e.isInc){var q=(e.date||"").slice(0,7);if(q&&(!first||q<first))first=q}});
+    if(!first||first>MO)return;
+    var n=1;while(n<12&&shiftMo(MO,-n)>=first)n++;
+    var arr=[];for(var i=n-1;i>=0;i--){var q=shiftMo(MO,-i);arr.push({mo:q,v:actInc(q)})}
+    var tot=arr.reduce(function(a,x){return a+x.v},0);if(n<2||tot<=0)return;
+    var avg=tot/n,safe=avg*.8,cur=arr[arr.length-1].v,lean=arr.reduce(function(a,x){return a+Math.max(0,safe-x.v)},0);
+    var mx=arr.reduce(function(a,x){return x.v>a.v?x:a},arr[0]),mi=arr.reduce(function(a,x){return x.v<a.v?x:a},arr[0]);
+    nodes.push(card([el("div",{style:{fontSize:"13px",fontWeight:"700"}},"🐑 "+T("Улирлын орлого · сар бүрт жигд","Маусымдық табыс · айға тең бөлу")),
+      el("div",{className:"muted",style:{marginBottom:"8px"}},T("Сүүлийн ","Соңғы ")+n+T(" сарын бодит орлогоос"," айдың нақты кірісінен")),
+      el("div",{className:"g2"},[[T("Дундаж/сар","Орташа/ай"),avg,"#C8A96B"],[T("Аюулгүй зардал (80%)","Қауіпсіз шығын (80%)"),safe,"#39C98A"],[T("Энэ сар","Осы ай"),cur,cur>=avg?"#39C98A":"#F06B72"]].map(function(k){return el("div",{className:"insight",style:{margin:0,textAlign:"center"}},[el("div",{className:"muted"},k[0]),el("b",{style:{color:k[2],fontSize:"12px"}},fmtS(Math.round(k[1]))+"₮")])})),
+      el("div",{className:"insight"},"💡 "+(cur>avg?T("Энэ сар дунджаас ","Бұл айда орташадан ")+fmt(Math.round(cur-avg))+T(" илүү орлоо — дараагийн бага саруудад нөөцөлнө үү."," артық түсті — келесі аз айларға сақтап қойыңыз."):T("Энэ сар дунджаас ","Бұл ай орташадан ")+fmt(Math.round(avg-cur))+T(" бага. Нөөцөөс нөхнө үү."," кем. Қордан толықтырыңыз."))+"\n"+T("Хамгийн их: ","Ең көп: ")+mx.mo+" ("+fmtS(mx.v)+"₮) · "+T("Хамгийн бага: ","Ең аз: ")+mi.mo+" ("+fmtS(mi.v)+"₮)\n"+T("Бага саруудыг нөхөх нөөц ≈ ","Аз айларды жабатын қор ≈ ")+fmt(Math.round(lean))+".")]));
+    nodes[nodes.length-1].querySelector&&0;
+  })();
+  // ҚАЙДА КЕТЕДІ + ЛИМИТТЕР
+  var sp=CATS.filter(function(c){return!c.saving}).map(function(c){return{id:c.id,name:catName(c,S.lg),col:c.col,v:EM.filter(function(e){return e.cat===c.id&&!e.isInc}).reduce(function(a,e){return a+e.amt},0)}}).filter(function(d){return d.v>0||S.limits[d.id]}).sort(function(a,b){return b.v-a.v});
+  if(sp.length&&m.spent>0){
+    var rows=[el("div",{style:{fontSize:"13px",fontWeight:"700"}},"🔎 "+T("Мөнгө хаашаа гарч байна","Ақша қайда кетіп жатыр")),
+      el("div",{className:"muted",style:{marginBottom:"6px"}},T("Өдөрт ","Күніне ")+fmt(m.perDay)+" · "+T("санатыг дарж лимит тавь","санатты басып лимит қойыңыз"))];
+    sp.slice(0,8).forEach(function(c){var pc=Math.round(c.v/m.spent*100),L=S.limits[c.id],over=L&&c.v>L,w=L?Math.min(100,c.v/L*100):pc,col=over?"#F06B72":(L&&c.v>L*.8?"#f59e0b":c.col);
+      rows.push(el("div",{style:{margin:"9px 0",cursor:"pointer"},onClick:function(){sheet(c.name+" · "+T("сарын лимит","айлық лимит"),[{k:"l",num:1,label:T("Лимит (₮), 0 = байхгүй","Лимит (₮), 0 = жоқ"),val:L||""}],function(o){if(o.l>0)S.limits[c.id]=o.l;else delete S.limits[c.id];persist();render()})}},[
+        el("div",{style:{display:"flex",justifyContent:"space-between",fontSize:"12px",fontWeight:"600"}},[el("span",{},c.name),el("span",{style:{color:over?"#F06B72":""}},fmt(c.v)+(L?" / "+fmtS(L)+"₮":" · "+pc+"%"))]),
+        el("div",{className:"goal-bar"},[el("i",{style:{width:w+"%",background:col}})]),
+        over?el("div",{className:"muted",style:{color:"#F06B72"}},"⚠️ "+T("Лимит хэтэрсэн: ","Лимиттен асты: ")+fmt(c.v-L)):null].filter(Boolean)))});
+    var tp=sp[0],sv=Math.round(tp.v*.2);
+    rows.push(el("div",{className:"insight"},"💡 "+T("Хамгийн их: ","Ең көп: ")+tp.name+" ("+Math.round(tp.v/m.spent*100)+"%). "+T("20%-иар бууруулбал жилд ","20% азайтсаңыз жылына ")+fmt(sv*12)+T(" хэмнэнэ."," үнемдейсіз.")));
+    var oth=sp.filter(function(c){return c.id==="other"})[0];
+    if(oth&&oth.v/m.spent>.3)rows.push(el("div",{className:"insight"},["🧠 "+T("Ангилаагүй зардал ","Санатсыз шығыс ")+Math.round(oth.v/m.spent*100)+"% ("+fmt(oth.v)+"). "+T("Түүх хэсэгт нэг дарж ангил, үлдсэн нь автоматаар.","Тарих бөлімінде бір рет басып санатта, қалғаны автоматты."),el("div",{className:"chips"},[el("button",{className:"chip",onClick:function(){setState({tab:"hist"})}},"→ "+T("Түүх","Тарих"))])]));
+    nodes.push(card(rows));
+  }
+  // МАҚСАТТАР
+  var gl=[el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"4px"}},[el("div",{style:{fontSize:"13px",fontWeight:"700"}},"🎯 "+T("Зорилго","Байлық мақсаттары")),el("button",{className:"chip",onClick:function(){goalSheet(-1)}},"+ "+T("Нэмэх","Қосу"))])];
+  if(!S.goals.length)gl.push(el("div",{className:"muted",style:{padding:"12px 0",textAlign:"center"}},T("Одоохондоо зорилго алга","Әзірге мақсат жоқ. «+ Қосу» басыңыз")));
+  S.goals.forEach(function(g,i){var pc=Math.min(100,Math.round(g.c/g.t*100)),left=m.saved>0?Math.ceil(Math.max(g.t-g.c,0)/m.saved):null;
+    gl.push(el("div",{style:{marginTop:"10px",cursor:"pointer"},onClick:function(){goalSheet(i)}},[
+      el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:"12px",fontWeight:"600"}},[el("span",{},g.n),el("span",{},[el("b",{style:{color:"#C8A96B"}},pc+"%"),el("button",{className:"xbtn",onClick:function(e){e.stopPropagation();if(confirm(T("Устгах уу?","Өшіру керек пе?"))){S.goals.splice(i,1);persist();render()}}},"✕")])]),
+      el("div",{className:"goal-bar"},[el("i",{style:{width:pc+"%"}})]),
+      el("div",{className:"muted"},fmtS(g.c)+" / "+fmtS(g.t)+"₮"+(left?" · ~"+left+T(" сар"," ай"):""))]))});
+  nodes.push(card(gl));
+
+  // WEALTH AI (4 бағыт)
+  var wa=[
+    ["01","💰",mn?"Мөнгө хадгалах":"Ақшаны сақтау",m.wants>m.i30?(mn?"Хүслийн зардал "+fmtS(m.wants-m.i30)+"₮-өөр хэтэрсэн":"Тілек шығысы "+fmtS(m.wants-m.i30)+"₮ артық"):(mn?"Хүслийн зардал хэмжээндээ":"Тілек шығысы нормада")],
+    ["02","🧾",mn?"Зээл бууруулах":"Қарызды азайту",mn?"Өндөр хүүтэй зээлээ эхэлж төл":"Жоғары пайызды қарызды алдымен жап"],
+    ["03","📈",mn?"Хөрөнгө өсгөх":"Байлықты көбейту",(function(){var f=m.forecasts[1];return f&&f.fv?(mn?"10 жилд ≈ "+fmtS(f.fv)+"₮ (8% таамаг, баталгаа биш)":"10 жылда ≈ "+fmtS(f.fv)+"₮ (8% болжам, кепіл емес)"):(mn?"Эхлээд хадгаламж үүсгэ":"Алдымен жинақ жасаңыз")})()],
+    ["04","🚀",mn?"Шинэ орлого":"Жаңа табыс",mn?"Ур чадвараараа нэмэлт орлого эх үүсвэр хайх":"Дағдыңызбен қосымша табыс көзін іздеу"]];
+  nodes.push(card([el("div",{style:{fontSize:"11px",letterSpacing:"2px",color:"#C8A96B",fontWeight:"800"}},"WEALTH AI"),
+    el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.4)",marginBottom:"6px"}},mn?"Жишээ шинжилгээ · санхүүгийн зөвлөгөө биш":"Үлгі талдау · қаржылық кеңес емес")].concat(
+    wa.map(function(x){return el("div",{className:"row"},[el("div",{style:{display:"flex",gap:"10px",alignItems:"center"}},[el("span",{style:{color:"#C8A96B",fontWeight:"900",fontSize:"11px"}},x[0]),el("span",{style:{fontSize:"18px"}},x[1]),el("div",{},[el("div",{style:{fontSize:"12px",fontWeight:"700"}},x[2]),el("div",{className:"muted"},x[3])])])])}))));
+
+  // Recent
+  nodes.push(card([
+    el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"9px"}},mn?"🧾 Сүүлийн бичлэгүүд":"🧾 Соңғы жазбалар"),
+    S.exps.length===0?el("div",{style:{color:"rgba(255,255,255,.4)",fontSize:"12px",textAlign:"center",padding:"12px"}},mn?"Өгөгдөл алга":"Деректер жоқ"):null,
+  ].concat([...S.exps].reverse().slice(0,6).map(function(e){
+    var cat=CATS.find(function(c){return c.id===e.cat});
+    return el("div",{className:"row"},[
+      el("div",{style:{display:"flex",alignItems:"center",gap:"8px",flex:"1",minWidth:"0"}},[
+        el("div",{style:{width:"28px",height:"28px",borderRadius:"8px",background:(cat?cat.col:"#888")+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"13px",flexShrink:"0"}},
+          catName(cat||{mn:"📦"},S.lg).slice(0,2)),
+        el("div",{style:{minWidth:"0"}},[
+          el("div",{style:{fontSize:"12px",fontWeight:"600",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}},e.desc+(e.fromBank?" 🏦":"")),
+          el("div",{style:{fontSize:"10px",color:"rgba(255,255,255,.4)"}},e.date),
+        ]),
+      ]),
+      el("div",{style:{fontSize:"12px",fontWeight:"700",color:e.isInc?"#22c55e":"#ef4444",flexShrink:"0",marginLeft:"8px"}},(e.isInc?"+":"−")+fmtS(e.amt)+"₮"),
+    ]);
+  })).filter(Boolean)));
+
+  nodes.push(card([el("div",{className:"muted",style:{marginBottom:"8px"}},"🔒 "+T("Өгөгдөл энэ төхөөрөмжид хадгалагдана. Нөөц хуулбар аваарай.","Деректер осы құрылғыда сақталады. Көшірме жасап тұрыңыз.")),el("div",{className:"chips",style:{marginTop:0}},[el("button",{className:"chip",onClick:exportBackup},"💾 "+T("Нөөц татах","Көшірме жүктеу")),el("button",{className:"chip",onClick:importBackup},"📂 "+T("Сэргээх","Қалпына келтіру"))])]));
+  nodes.push(el("button",{className:"chip x",style:{alignSelf:"center"},onClick:function(){if(confirm(T("Бүх зарлагыг устгах уу?","Барлық жазбаларды өшіру керек пе?"))){S.exps=[];persist();render();}}},"🗑 "+T("Бүх бичлэгийг цэвэрлэх","Барлық жазбаны тазалау")));
+  // PRO unlock
+  if(!S.proOn){
+    nodes.push(card([
+      el("div",{style:{fontSize:"13px",fontWeight:"800",color:"#fbbf24",marginBottom:"6px"}},"🔑 "+(mn?"PRO горим идэвхжүүлэх":"PRO режимді белсендіру")),
+      el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.5)",lineHeight:"1.7",marginBottom:"9px"}},
+        "🏪 "+(mn?"Бизнесийн касс":"Бизнес") +" · 📊 "+(mn?"Нарийн аналитик":"Аналитика")+" · 📈 "+(mn?"Болжам":"Болжам")),
+      btn("🔑 PRO","btn-warn",function(){setState({showPro:true})},{width:"100%"}),
+    ],{background:"rgba(217,119,6,.07)",border:"1px solid rgba(217,119,6,.25)"}));
+  }
+
+  return nodes;
+}
+
+// ── BANK ───────────────────────────────────────────────
+function renderBank(mn){
+  var nodes=[];
+  nodes.push(el("div",{style:{fontSize:"14px",fontWeight:"800"}},"🏦 "+(mn?"Банкны хуулга":"Банк анықтамасы")));
+
+  // Upload
+  var fileLabel=el("label",{style:{padding:"11px 22px",borderRadius:"10px",border:"none",background:"#6366f1",color:"#fff",fontSize:"12px",fontWeight:"700",cursor:"pointer",display:"inline-block"}},
+    mn?"📂 Файл сонгох":"📂 Файл таңдау");
+  var fileInp=el("input",{type:"file",accept:".xlsx,.xls",style:{display:"none"}});
+  fileInp.addEventListener("change",function(ev){
+    var f=ev.target.files[0]; if(!f) return;
+    setState({bankLoad:true,bankErr:"",bank:null});
+    var rd=new FileReader();
+    rd.onload=function(e){
+      try{
+        var wb=XLSX.read(e.target.result,{type:"array",cellDates:true});
+        var best=null;
+        wb.SheetNames.forEach(function(sh){
+          var raw=XLSX.utils.sheet_to_json(wb.Sheets[sh],{header:1,defval:null,raw:false});
+          var r=parseBank(raw);
+          if(r&&r.txs.length>0&&(!best||r.txs.length>best.txs.length)) best=Object.assign({},r,{sh:sh});
+        });
+        if(best){
+          var ne=best.txs.map(function(tx){
+            return{id:Date.now()+tx.id+Math.random(),
+              desc:tx.desc||(tx.cr>0?"Орлого":"Зарлага"),
+              amt:tx.cr>0?tx.cr:tx.db,
+              cat:tx.cr>0?"other":autoCat(tx.desc),
+              date:tx.date||TODAY,isInc:tx.cr>0,fromBank:true};
+          });
+          var merged=S.exps.filter(function(e){return!e.fromBank}).concat(ne);
+          S.exps=merged;
+          var lm=ne.reduce(function(a,e){return e.date>a?e.date:a},"");if(lm)S.month=lm.slice(0,7);
+          persist();
+          setState({bank:best,bankLoad:false});
+        } else setState({bankErr:mn?"Файл уншихад алдаа. Монгол банкны Excel хуулга оруулна уу.":"Файл оқылмады.",bankLoad:false});
+      }catch(err){setState({bankErr:String(err),bankLoad:false});}
+    };
+    rd.readAsArrayBuffer(f);
+    ev.target.value="";
+  });
+  fileLabel.appendChild(fileInp);
+
+  nodes.push(card([
+    el("div",{style:{textAlign:"center",padding:"28px 10px"}},[
+      el("div",{style:{fontSize:"34px",marginBottom:"9px"}},"📂"),
+      el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"4px"}},mn?"Банкны хуулга оруулах (.xlsx)":"Банк анықтамасын жүктеу (.xlsx)"),
+      el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.4)",marginBottom:"14px"}},"Хаан · Голомт · Хас · Ард банк"),
+      fileLabel,
+    ]),
+  ],{background:"rgba(99,102,241,.05)",border:"2px dashed rgba(99,102,241,.3)"}));
+
+  if(S.bankLoad) nodes.push(card([
+    el("div",{style:{textAlign:"center",padding:"18px"}},[
+      el("div",{style:{fontSize:"22px"}},"⏳"),
+      el("div",{style:{fontSize:"12px",color:"rgba(255,255,255,.4)",marginTop:"6px"}},mn?"Уншиж байна...":"Оқылуда..."),
+    ]),
+  ]));
+  if(S.bankErr) nodes.push(card([
+    el("div",{style:{fontSize:"12px",color:"#fca5a5"}},"⚠️ "+S.bankErr),
+  ],{background:"rgba(239,68,68,.08)",border:"1px solid rgba(239,68,68,.25)"}));
+
+  if(S.bank){
+    var bk=S.bank;
+    nodes.push(card([
+      el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"4px"}},"📋 "+bk.sh+(bk.owner?" — "+bk.owner:"")),
+      bk.period?el("div",{style:{fontSize:"10px",color:"rgba(255,255,255,.4)",marginBottom:"10px"}},"📅 "+bk.period):null,
+      el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"8px"}},
+        [{lbl:mn?"Нийт орлого":"Жалпы кіріс",v:fmt(bk.totC),c:"#22c55e"},
+         {lbl:mn?"Нийт зарлага":"Жалпы шығыс",v:fmt(bk.totD),c:"#ef4444"},
+         {lbl:mn?"Цэвэр урсгал":"Таза ағыс",v:fmt(bk.net),c:bk.net>=0?"#22c55e":"#ef4444"},
+         {lbl:mn?"Гүйлгээний тоо":"Мәміле саны",v:bk.txs.length+(mn?" ш":" дана"),c:"#6366f1"},
+        ].map(function(x){
+          return el("div",{style:{background:"rgba(255,255,255,.03)",borderRadius:"10px",padding:"11px",textAlign:"center"}},[
+            el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.4)"}},x.lbl),
+            el("div",{style:{fontSize:"14px",fontWeight:"800",color:x.c,marginTop:"3px"}},x.v),
+          ]);
+        })
+      ),
+    ].filter(Boolean)));
+
+    // TX list
+    var txList=el("div",{style:{maxHeight:"280px",overflowY:"auto"}},
+      bk.txs.map(function(tx){
+        return el("div",{className:"row"},[
+          el("div",{style:{flex:"1",minWidth:"0",marginRight:"8px"}},[
+            el("div",{style:{fontSize:"11px",fontWeight:"600",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}},tx.desc),
+            el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.35)"}},tx.date),
+          ]),
+          el("div",{style:{textAlign:"right",flexShrink:"0"}},[
+            tx.cr>0?el("div",{style:{fontSize:"11px",fontWeight:"700",color:"#22c55e"}},"+"+fmt(tx.cr)):null,
+            tx.db>0?el("div",{style:{fontSize:"11px",fontWeight:"700",color:"#ef4444"}},"−"+fmt(tx.db)):null,
+          ].filter(Boolean)),
+        ]);
+      })
+    );
+    nodes.push(card([
+      el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"8px"}},(mn?"Гүйлгээнүүд":"Мәмілелер")+" ("+bk.txs.length+")"),
+      txList,
+    ]));
+  }
+  return nodes;
+}
+
+// ── ADD ────────────────────────────────────────────────
+function renderAdd(mn){
+  var descInp=inp("text",S.form.desc,mn?"Тайлбар":"Сипаттама",function(v){S.form.desc=v});
+  var amtInp=el("input",{type:"text",inputmode:"numeric",className:"inp big",placeholder:"0",value:fmtN(S.form.amt)});
+  amtInp.addEventListener("input",function(){S.form.amt=amtInp.value.replace(/\D/g,"").slice(0,12);amtInp.value=fmtN(S.form.amt)});
+  var qa=el("div",{className:"chips"},[1000,5000,10000,50000,100000].map(function(v){return el("button",{className:"chip",onPointerDown:function(e){e.preventDefault();S.form.amt=String((parseInt(S.form.amt)||0)+v);amtInp.value=fmtN(S.form.amt)}},"+"+fmtS(v))}));
+  var tg=el("div",{className:"chips",style:{marginBottom:"12px",marginTop:"0"}},[[false,mn?"📤 Зарлага":"📤 Шығыс"],[true,mn?"📥 Орлого":"📥 Кіріс"]].map(function(x){var on=!!S.form.inc===x[0];return el("button",{className:"chip"+(on?"":" x"),style:on?{background:"rgba(200,169,107,.25)",flex:"1",textAlign:"center"}:{flex:"1",textAlign:"center",color:"rgba(255,255,255,.5)",background:"rgba(255,255,255,.05)",borderColor:"transparent"},onClick:function(){S.form.inc=x[0];render()}},x[1])}));
+  var dateInp=inp("date",S.form.date,"",function(v){S.form.date=v});
+
+  var catBtns=el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"5px"}},
+    CATS.map(function(c){
+      var active=S.form.cat===c.id;
+      return el("button",{
+        style:{padding:"8px 10px",borderRadius:"10px",border:"1.5px solid "+(active?c.col:"transparent"),
+          background:active?c.col+"18":"rgba(255,255,255,.05)",color:"#f1f5f9",
+          fontSize:"11px",cursor:"pointer",textAlign:"left"},
+        onClick:function(){S.form.cat=c.id;render();}
+      },catName(c,S.lg));
+    })
+  );
+
+  return [
+    el("div",{style:{fontSize:"14px",fontWeight:"800"}},"➕ "+(mn?"Бичлэг нэмэх":"Жазба қосу")),
+    card([tg,
+      el("div",{style:{marginBottom:"11px"}},[el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.45)",marginBottom:"5px"}},mn?"Дүн (₮)":"Сома (₮)"),amtInp,qa]),
+      el("div",{style:{marginBottom:"11px"}},[el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.45)",marginBottom:"5px"}},(mn?"Тайлбар":"Сипаттама")+" ("+(mn?"заавал биш":"міндетті емес")+")"),descInp]),
+      el("div",{style:{marginBottom:"11px"}},[el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.45)",marginBottom:"5px"}},mn?"Огноо":"Күні"),dateInp]),
+      el("div",{style:{marginBottom:"13px"}},[el("div",{style:{fontSize:"11px",color:"rgba(255,255,255,.45)",marginBottom:"6px"}},mn?"Ангилал":"Категория"),catBtns]),
+      btn("✅ "+(mn?"Хадгалах":"Сақтау"),"btn-ok",function(){
+        if(!(parseFloat(S.form.amt)>0)){alert(mn?"Дүнгээ оруулна уу":"Соманы енгізіңіз");return;}
+        var cc=CATS.find(function(c){return c.id===S.form.cat});
+        var e={id:Date.now(),desc:S.form.desc||(S.form.inc?(mn?"Орлого":"Кіріс"):catName(cc,S.lg)),amt:parseFloat(S.form.amt)||0,
+          cat:S.form.inc?"other":S.form.cat,date:S.form.date,isInc:!!S.form.inc};
+        S.exps=S.exps.concat([e]);
+        persist();
+        S.form={desc:"",amt:"",cat:"food",date:TODAY,inc:S.form.inc};
+        setState({tab:"dash"});window.scrollTo(0,0);
+      },{width:"100%"}),
+    ]),
+  ];
+}
+
+// ── HISTORY ────────────────────────────────────────────
+function renderHist(mn,m,monthData,filtExps){
+  var nodes=[];
+  nodes.push(el("div",{style:{fontSize:"14px",fontWeight:"800"}},"📅 "+(mn?"Түүх":"Тарих")));
+
+  // Filters
+  nodes.push(el("div",{style:{display:"flex",gap:"5px",flexWrap:"wrap"}},
+    [[mn?"Энэ сар":"Бұл ай",THIS_MONTH],[mn?"3 сар":"3 ай","3m"],[mn?"Жил":"Жыл",TODAY.slice(0,4)],[mn?"Бүгд":"Барлығы",""]].map(function(f){
+      return el("button",{className:"tab"+(S.hFlt===f[1]?" active":""),onClick:function(){setState({hFlt:f[1]})}},f[0]);
+    })
+  ));
+
+  nodes.push(el("div",{className:"insight",style:{margin:0}},["🧠 "+T("Бичлэгийг дарж ангил — ижил нэртэй бүгд автоматаар ангилагдана.","Жазбаны үстіне басып санатта — аты ұқсастардың бәрі автоматты санатталады."),el("div",{className:"chips"},[el("button",{className:"chip",onClick:autoRun},"⚡ "+T("Автоматаар ангилах","Автоматты санаттау"))])]));
+  if(monthData.length>0) nodes.push(card([
+    el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"8px"}},mn?"📊 Сарын зарлага":"📊 Ай шығысы"),
+    miniBar(monthData.map(function(d){return{l:d.m,v:d.exp}}),90),
+  ]));
+
+  var totalFilt=filtExps.filter(function(e){return!e.isInc}).reduce(function(s,e){return s+e.amt},0);
+  nodes.push(card([
+    el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"8px"}},[
+      (mn?"Бүх бичлэгүүд":"Барлық жазбалар")+" ("+filtExps.length+")",
+      filtExps.length>0?el("span",{style:{marginLeft:"8px",fontSize:"10px",color:"#ef4444"}},"−"+fmt(totalFilt)):null,
+    ].filter(Boolean)),
+    el("div",{style:{maxHeight:"380px",overflowY:"auto"}},
+      filtExps.length===0?[el("div",{style:{color:"rgba(255,255,255,.4)",fontSize:"12px",textAlign:"center",padding:"12px"}},mn?"Өгөгдөл алга":"Деректер жоқ")]:
+      [...filtExps].reverse().map(function(e){
+        var cat=CATS.find(function(c){return c.id===e.cat});
+        return el("div",{className:"row",style:{cursor:e.isInc?"default":"pointer"},onClick:function(){catSheet(e)}},[
+          el("div",{style:{flex:"1",minWidth:"0"}},[
+            el("div",{style:{fontSize:"12px",fontWeight:"600",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}},e.desc+(e.fromBank?" 🏦":"")),
+            el("div",{style:{fontSize:"10px",color:"rgba(255,255,255,.4)"}},(catName(cat||{mn:"📦"},S.lg))+" · "+e.date),
+          ]),
+          el("div",{style:{display:"flex",alignItems:"center",gap:"7px",flexShrink:"0",marginLeft:"8px"}},[
+            el("span",{style:{fontSize:"12px",fontWeight:"700",color:e.isInc?"#22c55e":"#ef4444"}},(e.isInc?"+":"−")+fmtS(e.amt)+"₮"),
+            el("button",{style:{background:"rgba(239,68,68,.15)",border:"none",color:"#ef4444",borderRadius:"7px",padding:"3px 7px",cursor:"pointer",fontSize:"10px"},
+              onClick:function(ev){ev.stopPropagation();S.exps=S.exps.filter(function(x){return x.id!==e.id});persist();render();}},"✕"),
+          ]),
+        ]);
+      })
+    ),
+  ]));
+  return nodes;
+}
+
+// ── MATH ───────────────────────────────────────────────
+function ledgerCards(mn){
+  var n=[],R=function(x){return Math.round(x).toLocaleString("en-US").replace(/,/g," ")},days={};
+  EM.forEach(function(e){var c=CATS.find(function(x){return x.id===e.cat}),d=days[e.date]=days[e.date]||{i:0,e:0,s:0};if(e.isInc)d.i+=e.amt;else if(c&&c.saving)d.s+=e.amt;else d.e+=e.amt});
+  var ks=Object.keys(days).sort(),run=hasInc(MO)?0:S.income,ti=0,te=0,ts=0,mx=null;
+  var rows=ks.map(function(k){var d=days[k];run+=d.i-d.e-d.s;ti+=d.i;te+=d.e;ts+=d.s;if(!mx||d.e>days[mx].e)mx=k;return{k:k,d:d,run:run}}).reverse();
+  var row=function(a,st){return el("div",{style:Object.assign({display:"grid",gridTemplateColumns:"1fr 1.1fr 1.1fr 1.2fr",gap:"4px",fontSize:"11px",padding:"6px 0",borderBottom:"1px solid rgba(255,255,255,.06)"},st||{})},a.map(function(x,i){return el("span",{style:{textAlign:i?"right":"left"}},x)}))};
+  var head=[el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"6px"}},"📅 "+T("Өдрийн тооцоо · ","Күндік есеп · ")+MO),row([T("Өдөр","Күні"),T("Орлого","Кіріс"),T("Зарлага","Шығыс"),T("Үлдэгдэл","Қалдық")],{color:"#9299A8",fontWeight:"700"})];
+  if(!rows.length)head.push(el("div",{className:"muted",style:{padding:"8px 0"}},T("Энэ сард бичлэг алга","Осы айда жазба жоқ")));
+  rows.slice(0,31).forEach(function(r){head.push(row([r.k.slice(8),r.d.i?"+"+R(r.d.i):"—",r.d.e?"−"+R(r.d.e):"—",R(r.run)],{}))});
+  if(rows.length){head.push(row([T("Нийт","Барлығы"),"+"+R(ti),"−"+R(te),R(run)],{fontWeight:"800",borderBottom:"0"}));
+    head.push(el("div",{className:"insight"},T("Өдрийн дундаж зарлага ","Күніне орташа шығыс ")+R(te/Math.max(DAYS,1))+" ₮ · "+T("хамгийн их өдөр ","ең қымбат күн ")+mx.slice(8)+" ("+R(days[mx].e)+" ₮) · "+T("зарцуулсан өдөр ","шығыс болған күн ")+rows.filter(function(r){return r.d.e>0}).length+"/"+DAYS+(ts?" · "+T("хадгаламж ","жинақ ")+R(ts)+" ₮":"")))}
+  n.push(card(head));
+  var md=monthly(12,MO).filter(function(x){return x.has}),mh=[el("div",{style:{fontSize:"13px",fontWeight:"700",marginBottom:"6px"}},"🗓 "+T("Сарын тооцоо (12 сар)","Айлық кесте (12 ай)")),row([T("Сар","Ай"),T("Орлого","Кіріс"),T("Зарлага","Шығыс"),T("Үлдэгдэл","Қалдық")],{color:"#9299A8",fontWeight:"700"})];
+  md.slice().reverse().forEach(function(x){var net=x.inc-x.exp-x.sav;mh.push(row([x.mo.slice(2),"+"+R(x.inc),"−"+R(x.exp),(net>=0?"":"−")+R(Math.abs(net))+" ("+(x.inc>0?Math.round(net/x.inc*100):0)+"%)"],{}))});
+  if(md.length){var si=0,se=0,ss=0;md.forEach(function(x){si+=x.inc;se+=x.exp;ss+=x.sav});mh.push(row([T("Дундаж","Орташа"),R(si/md.length),R(se/md.length),R((si-se-ss)/md.length)],{fontWeight:"800",borderBottom:"0"}));mh.push(row([T("Жилийн нийт","Жылдық жиыны"),R(si),R(se),R(si-se-ss)],{fontWeight:"800",borderBottom:"0"}))}
+  else mh.push(el("div",{className:"muted",style:{padding:"8px 0"}},T("Өгөгдөл алга","Дерек жоқ")));
+  n.push(card(mh));return n}
+function renderMath(mn,m){
+  var nodes=[];
+  nodes.push(el("div",{style:{fontSize:"14px",fontWeight:"800"}},"🧮 "+(mn?"Математик тооцоо":"Математикалық есеп")));
+
+  nodes.push(card([
+    el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"9px"}},mn?"📋 Сарын хураангуй":"📋 Ай қорытындысы"),
+    [
+      ["📅",mn?"Өдөрт дундаж":"Күніне орта",fmt(m.perDay),null],
+      ["📆",mn?"7 хоногт дундаж":"Аптасына орта",fmt(m.perWeek),null],
+      ["💎",mn?"Хадгаламжийн хувь":"Жинақ пайызы",Math.round(m.saved/Math.max(INC,1)*100)+"%",m.saved/Math.max(INC,1)>=.2?"#22c55e":"#f59e0b"],
+      ["📤",mn?"Зарлагын хувь":"Шығыс пайызы",Math.min(100,Math.round(m.spent/Math.max(INC,1)*100))+"%",m.spent/Math.max(INC,1)<=.8?"#22c55e":"#ef4444"],
+      ["🛡",mn?"Яаралтай сан":"Апат қоры",fmt(m.emgTarget),null],
+      ["⏳",mn?"Яаралтай санд хүрэх":"Апат қорына",m.monthsToEmg?m.monthsToEmg+(mn?" сар":" ай"):"—","#6366f1"],
+      ["💰",mn?"Жилийн хадгаламж":"Жылдық жинақ",fmt(m.saved*12),"#22c55e"],
+      ["📊",mn?"Жилийн зарлага":"Жылдық шығыс",fmt(m.spent*12),"#ef4444"],
+    ].map(function(r){
+      return el("div",{className:"row"},[
+        el("span",{style:{fontSize:"12px",color:"rgba(255,255,255,.45)"}},r[0]+" "+r[1]),
+        el("span",{style:{fontSize:"13px",fontWeight:"700",color:r[3]||"#f1f5f9"}},r[2]),
+      ]);
+    }),
+  ]));
+
+  // Investment forecast
+  nodes.push(card([
+    el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"4px"}},mn?"📈 Хөрөнгө оруулалтын таамаглал":"📈 Инвестиция болжамы"),
+    el("div",{style:{fontSize:"10px",color:"rgba(255,255,255,.4)",marginBottom:"10px"}},
+      (mn?"Сар бүр хадгаламж · 8% жилийн хүү":"Ай сайынғы жинақ · 8% жылдық пайыз")+" · "+fmt(m.saved)+"/ай"),
+    miniBar(m.forecasts.map(function(f){return{l:f.y+(mn?"жил":"жыл"),v:f.fv}}),110),
+    el("div",{style:{marginTop:"18px"}},
+      m.forecasts.map(function(f,i){
+        return el("div",{className:"row"},[
+          el("span",{style:{fontSize:"11px",color:"rgba(255,255,255,.45)"}},"⏳ "+f.y+(mn?" жил":" жыл")),
+          el("span",{style:{fontSize:"12px",fontWeight:"700",color:"hsl("+(155+i*20)+",65%,55%)"}},fmtS(f.fv)+"₮"),
+        ]);
+      })
+    ),
+    el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.35)",marginTop:"7px"}},"📐 FV = PMT × ((1+r)ⁿ − 1) / r"),
+  ]));
+
+  // 50/30/20
+  nodes.push(card([
+    el("div",{style:{fontSize:"12px",fontWeight:"700",marginBottom:"11px",color:"#a5b4fc"}},
+      "📐 "+(mn?"50/30/20 дүрэм":"50/30/20 ережесі")),
+    [
+      {lbl:"🏠 "+(mn?"Хэрэгцээ (50%)":"Қажеттілік (50%)"),p:50,c:"#22c55e",act:m.needs,id:m.i50},
+      {lbl:"🎮 "+(mn?"Хүсэл (30%)":"Тілек (30%)"),p:30,c:"#f59e0b",act:m.wants,id:m.i30},
+      {lbl:"💎 "+(mn?"Хадгаламж (20%)":"Жинақ (20%)"),p:20,c:"#f59e0b",act:m.saved,id:m.i20},
+    ].map(function(r){
+      return el("div",{style:{marginBottom:"13px"}},[
+        el("div",{style:{display:"flex",justifyContent:"space-between",fontSize:"11px",marginBottom:"4px"}},[
+          el("span",{},r.lbl),
+          el("span",{style:{fontWeight:"700",color:r.c}},fmt(Math.round(INC*r.p/100))),
+        ]),
+        el("div",{style:{background:"rgba(255,255,255,.08)",borderRadius:"7px",height:"9px"}},[
+          el("div",{style:{width:r.p+"%",height:"100%",borderRadius:"7px",background:r.c}}),
+        ]),
+        el("div",{style:{fontSize:"9px",color:"rgba(255,255,255,.35)",marginTop:"3px"}},
+          (mn?"Одоо":"Қазір")+": "+fmt(r.act)+" · "+(mn?"Зорилго":"Мақсат")+": "+fmt(Math.round(r.id))),
+      ]);
+    }),
+  ],{background:"rgba(99,102,241,.06)",border:"1px solid rgba(99,102,241,.2)"}));
+
+  return nodes;
+}
+
+// ── TIPS ───────────────────────────────────────────────
+function renderTips(mn){
+  var tips=mn?TIPS_MN:TIPS_KZ;
+  return [el("div",{style:{fontSize:"14px",fontWeight:"800"}},"💡 "+(mn?"Зөвлөгөө":"Кеңестер"))].concat(
+    tips.map(function(t,i){
+      return card([
+        el("div",{style:{fontSize:"12px",fontWeight:"700",color:"hsl("+(140+i*18)+",60%,65%)",marginBottom:"5px"}},t[0]),
+        el("div",{style:{fontSize:"12px",lineHeight:"1.75"}},t[1]),
+      ],{borderLeft:"3px solid hsl("+(140+i*18)+",60%,50%)",padding:"13px"});
+    })
+  );
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function T(a,b){return S.lg==="mn"?a:b}
+function renderBiz(mn){
+  var B=S.biz,n=[],f=S.bf;
+  var ms=B.sales.filter(function(x){return(x.d||"").slice(0,7)===THIS_MONTH});
+  var rev=0,cogs=0,units=0,per={};
+  ms.forEach(function(x){var r=x.q*x.p,c=x.q*x.c;rev+=r;cogs+=c;units+=x.q;var k=x.n.toLowerCase();var o=per[k]=per[k]||{n:x.n,q:0,r:0,cg:0};o.q+=x.q;o.r+=r;o.cg+=c});
+  var gp=rev-cogs,gm=rev>0?gp/rev:0,op=gp-B.fixed;
+  var tax=Math.max(0,(B.taxBase==="rev"?rev:op)*B.taxRate/100),net=op-tax,nm=rev>0?net/rev:0;
+  var be=gm>0?Math.ceil(B.fixed/gm):0,R=function(x){return fmt(Math.round(x))};
+  var prods=Object.keys(per).map(function(k){var o=per[k];o.pr=o.r-o.cg;o.m=o.r>0?o.pr/o.r:0;return o}).sort(function(a,b){return b.pr-a.pr});
+  n.push(el("div",{className:"hero"+(net<0?" neg":"")},[
+    el("div",{className:"k"},T("ЦЭВЭР АШИГ · ЭНЭ САР","ТАЗА ПАЙДА · ОСЫ АЙ")),
+    el("div",{className:"v"},R(net)),
+    el("div",{className:"d",style:{paddingBottom:"14px"}},T("Цэвэр ашгийн хувь ","Таза маржа ")+(nm*100).toFixed(1)+"% · "+units+T(" ширхэг зарсан"," дана сатылды"))]));
+  // форма
+  var fq=inp("number",f.q,T("Тоо","Саны"),function(v){f.q=v},{},{inputmode:"decimal"});
+  var fp=inp("number",f.p,T("Зарах үнэ","Сату бағасы"),function(v){f.p=v},{},{inputmode:"decimal"});
+  var fc=inp("number",f.c,T("Өртөг","Өзіндік құн"),function(v){f.c=v},{},{inputmode:"decimal"});
+  n.push(card([div("",T("➕ Борлуулалт нэмэх","➕ Сатылым қосу"),{fontSize:"13px",fontWeight:"700",marginBottom:"4px"}),
+    div("muted",T("Өртөг, зарах үнэ нь 1 ширхэгийнх","Өзіндік құн мен баға — 1 данаға"),{marginBottom:"8px"}),
+    inp("text",f.n,T("Бараа / үйлчилгээ","Тауар / қызмет атауы"),function(v){f.n=v}),
+    el("div",{className:"g2",style:{margin:"8px 0"}},[fq,fp,fc]),
+    btn(T("Нэмэх","Қосу"),"btn-acc",function(){
+      var q=parseFloat(f.q),p=parseFloat(f.p),c=parseFloat(f.c)||0;
+      if(!f.n.trim()||!(q>0)||!(p>0)){alert(T("Нэр, тоо, үнийг бөглөнө үү","Атауы, саны, бағасын толтырыңыз"));return}
+      B.sales.push({id:Date.now(),n:f.n.trim(),q:q,p:p,c:c,d:TODAY});S.bf={n:"",q:"",p:"",c:""};persist();render()})]));
+  // P&L
+  var L=[[T("Орлого (борлуулалт)","Түсім (сатылым)"),rev,0],[T("− Барааны өртөг","− Тауар өзіндік құны"),-cogs,0],
+    [T("= Нийт ашиг","= Жалпы пайда")+" ("+(gm*100).toFixed(0)+"%)",gp,1],[T("− Тогтмол зардал","− Тұрақты шығын"),-B.fixed,0],
+    [T("= Үйл ажиллагааны ашиг","= Операциялық пайда"),op,1],[T("− Татвар","− Салық")+" ("+B.taxRate+"%)",-tax,0],[T("= ЦЭВЭР АШИГ","= ТАЗА ПАЙДА"),net,2]];
+  n.push(card([div("",T("📒 Ашиг алдагдлын тооцоо","📒 Пайда-шығын есебі"),{fontSize:"13px",fontWeight:"700",marginBottom:"4px"})].concat(L.map(function(x){
+    return el("div",{className:"pl"+(x[2]==2?" t":"")},[el("span",{style:{fontWeight:x[2]?"800":"500"}},x[0]),el("span",{style:{fontWeight:"800",color:x[2]&&x[1]<0?"#ef4444":(x[2]?"#C8A96B":"inherit")}},R(x[1]))])}))));
+  // шығынсыз нүкте
+  if(B.fixed>0&&gm>0){var bp=Math.min(100,Math.round(rev/be*100));
+    n.push(card([div("",T("⚖️ Хохирлгүй цэг","⚖️ Шығынсыз нүкте"),{fontSize:"13px",fontWeight:"700"}),
+      el("div",{className:"goal-bar",style:{height:"10px",margin:"8px 0"}},[el("i",{style:{width:bp+"%"}})]),
+      el("div",{className:"insight"},T("Зардлаа нөхөхөд ","Шығынды жабу үшін ")+R(be)+T(" борлуулалт хэрэгтэй. "," сатылым керек. ")+(rev>=be?"✅ "+T("Давсан: ашигтай ажиллаж байна.","Асып кетті: пайдадасыз."):T("Дутуу: ","Жетпейді: ")+R(be-rev)))]))}
+  // тауарлар
+  if(prods.length){var rw=[div("",T("🏆 Барааны ашигт байдал","🏆 Тауарлар бойынша пайда"),{fontSize:"13px",fontWeight:"700"})];
+    prods.slice(0,6).forEach(function(o,i){var low=o.m<.15,sug=o.q>0?Math.ceil(o.cg/o.q/0.7):0;
+      rw.push(el("div",{style:{margin:"9px 0"}},[
+        el("div",{style:{display:"flex",justifyContent:"space-between",fontSize:"12px",fontWeight:"600"}},[el("span",{},(i==0?"🥇 ":"")+o.n+" ×"+o.q),el("span",{style:{color:o.pr>=0?"#22c55e":"#ef4444"}},R(o.pr)+" · "+(o.m*100).toFixed(0)+"%")]),
+        el("div",{className:"goal-bar"},[el("i",{style:{width:Math.max(3,Math.min(100,o.m*100))+"%",background:low?"#ef4444":""}})]),
+        low?el("div",{className:"muted",style:{color:"#fca5a5"}},"⚠️ "+T("Ашиг бага. 30% ашигт хүрэхийн тулд үнэ ≥ ","Маржа төмен. 30% үшін баға ≥ ")+R(sug)):null].filter(Boolean)))});
+    n.push(card(rw))}
+  // PRO ПАКЕТ
+  B.dl=B.dl||[];
+  if(!S.proOn){n.push(card([el("div",{style:{fontSize:"13px",fontWeight:"800",color:"#C8A96B"}},"🔒 PRO · "+T("Бизнесмэнд","Кәсіпкерге")),el("div",{className:"muted",style:{lineHeight:"1.9",margin:"6px 0 10px"}},"📅 "+T("Сарын эцсийн таамаг","Ай соңына болжам")+"\n📒 "+T("Өрийн дэвтэр","Қарыз дәптері (кім қанша қарыз)")+"\n🧮 "+T("Үнийн калькулятор","Баға калькуляторы")+"\n📥 "+T("Excel тайлан","Excel есеп жүктеу")),btn("🔑 "+T("PRO нээх","PRO белсендіру"),"btn-acc",function(){setState({showPro:true})})],{whiteSpace:"pre-line"}))}
+  else{
+    var dn=new Date(),dim=new Date(dn.getFullYear(),dn.getMonth()+1,0).getDate(),kf=dim/Math.max(dn.getDate(),1);
+    var gpF=gp*kf,opF=gpF-B.fixed,txF=Math.max(0,(B.taxBase==="rev"?rev*kf:opF)*B.taxRate/100);
+    n.push(card([div("",T("📅 Сарын эцсийн таамаг","📅 Ай соңына болжам"),{fontSize:"13px",fontWeight:"700"}),div("muted",T("Одоогийн хурдаар","Қазіргі қарқынмен")+" · "+dn.getDate()+"/"+dim,{marginBottom:"6px"}),
+      el("div",{className:"pl"},[el("span",{},T("Орлого","Түсім")),el("b",{},R(rev*kf))]),el("div",{className:"pl t"},[el("span",{},T("Цэвэр ашиг","Таза пайда")),el("b",{style:{color:opF-txF>=0?"#39C98A":"#F06B72"}},R(opF-txF))])]));
+    var inT=0,outT=0;B.dl.forEach(function(x){if(x.dir==="in")inT+=x.a;else outT+=x.a});
+    var dlSheet=function(dir){sheet(dir==="in"?T("Надад өртэй","Маған қарыз"):T("Миний өр","Менің қарызым"),[{k:"w",label:T("Хэн","Кім"),val:""},{k:"a",num:1,label:"₮",val:""},{k:"d",date:1,label:T("Хугацаа","Мерзімі"),val:""},{k:"ph",label:T("WhatsApp дугаар (заавал биш)","WhatsApp нөмірі (міндетті емес)"),val:"",ph:"+976 ..."}],function(o){if(!o.w||o.a<=0)return;B.dl.push({id:Date.now(),w:o.w,a:o.a,dir:dir,due:o.d,ph:o.ph});persist();render()})};
+    var dlc=[div("",T("📒 Өрийн дэвтэр","📒 Қарыз дәптері"),{fontSize:"13px",fontWeight:"700"}),
+      el("div",{className:"g2",style:{gridTemplateColumns:"1fr 1fr",margin:"8px 0"}},[el("div",{className:"insight",style:{margin:0}},T("Надад өртэй ","Маған қарыз ")+R(inT)),el("div",{className:"insight",style:{margin:0}},T("Миний өр ","Менің қарызым ")+R(outT))]),
+      el("div",{className:"chips"},[["in",T("＋ Надад өртэй","＋ Маған қарыз")],["out",T("＋ Би өртэй","＋ Мен қарызбын")]].map(function(d){return el("button",{className:"chip",onClick:function(){dlSheet(d[0])}},d[1])}))];
+    B.dl.slice().sort(function(a,b){return(a.due||"9").localeCompare(b.due||"9")}).forEach(function(x){var late=x.due&&x.due<TODAY;
+      dlc.push(el("div",{className:"row"},[el("div",{},[el("div",{style:{fontSize:"12px",fontWeight:"600"}},(x.dir==="in"?"⬅️ ":"➡️ ")+x.w),el("div",{className:"muted",style:{color:late?"#F06B72":""}},(x.due||"—")+(late?" · "+T("хэтэрсэн","мерзімі өтті"):""))]),el("div",{style:{display:"flex",alignItems:"center"}},[el("b",{style:{fontSize:"12px",color:x.dir==="in"?"#39C98A":"#F06B72"}},R(x.a)),x.dir==="in"?el("button",{className:"xbtn",onClick:function(){waRemind(x)}},"💬"):null,el("button",{className:"xbtn",onClick:function(){B.dl=B.dl.filter(function(y){return y.id!==x.id});persist();render()}},"✓")])]))});
+    n.push(card(dlc));
+    var pc=el("input",{type:"number",inputmode:"decimal",className:"inp",placeholder:T("Өртөг","Өзіндік құн")}),pm=el("input",{type:"number",inputmode:"decimal",className:"inp",placeholder:T("Ашиг %","Маржа % (мыс. 30)")}),po=el("div",{className:"insight"},"—");
+    var upd=function(){var c=parseFloat(pc.value),q=parseFloat(pm.value);po.textContent=(c>0&&q>=0&&q<100)?T("Зарах үнэ: ","Сату бағасы: ")+R(c/(1-q/100))+" · "+T("1 ширхэгт ашиг: ","1 данаға пайда: ")+R(c/(1-q/100)-c):"—"};
+    pc.addEventListener("input",upd);pm.addEventListener("input",upd);
+    n.push(card([div("",T("🧮 Үнийн калькулятор","🧮 Баға калькуляторы"),{fontSize:"13px",fontWeight:"700",marginBottom:"8px"}),el("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"8px"}},[pc,pm]),po]));
+    n.push(btn("📥 "+T("Excel (CSV) тайлан татах","Excel (CSV) есепті жүктеу"),"",function(){
+      var rw=[["Күні","Тауар","Саны","Баға","Өзіндік құн","Түсім","Пайда"]].concat(ms.map(function(x){return[x.d,x.n,x.q,x.p,x.c,x.q*x.p,(x.p-x.c)*x.q]}));
+      rw.push([],["Түсім",rev],["Өзіндік құн",cogs],["Жалпы пайда",gp],["Тұрақты шығын",B.fixed],["Салық",tax],["Таза пайда",net]);
+      var csv="\uFEFF"+rw.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="esep-"+THIS_MONTH+".csv";document.body.appendChild(a);a.click();document.body.removeChild(a)},{background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.12)"}));
+  }
+  // баптау
+  var fx=el("input",{type:"number",inputmode:"decimal",className:"inp",placeholder:"0",value:B.fixed?String(B.fixed):""});fx.addEventListener("change",function(){B.fixed=Math.max(0,parseFloat(fx.value)||0);persist();render()});
+  var tr=el("input",{type:"number",inputmode:"decimal",className:"inp",placeholder:"10",value:String(B.taxRate)});tr.addEventListener("change",function(){B.taxRate=Math.min(100,Math.max(0,parseFloat(tr.value)||0));persist();render()});
+  n.push(card([div("",T("⚙️ Тохиргоо","⚙️ Баптаулар"),{fontSize:"13px",fontWeight:"700",marginBottom:"8px"}),
+    div("muted",T("Сарын тогтмол зардал (түрээс, цалин...)","Айлық тұрақты шығын (жалға алу, жалақы...)"),{marginBottom:"4px"}),fx,
+    div("muted",T("Татварын хувь (%) — өөрийн татварын горимоор шалгаарай","Салық мөлшерлемесі (%) — өз салық режиміңізбен тексеріңіз"),{margin:"10px 0 4px"}),tr,
+    el("div",{className:"chips"},[["profit",T("Ашгаас","Пайдадан")],["rev",T("Орлогоос","Түсімнен")]].map(function(x){
+      return el("button",{className:"chip"+(B.taxBase===x[0]?"":" x"),style:B.taxBase===x[0]?{background:"rgba(200,169,107,.25)"}:{},onClick:function(){B.taxBase=x[0];persist();render()}},x[1])}))]));
+  // тізім
+  if(ms.length){n.push(card([div("",T("🧾 Энэ сарын борлуулалт","🧾 Осы айдағы сатылымдар"),{fontSize:"13px",fontWeight:"700",marginBottom:"4px"})].concat(ms.slice().reverse().slice(0,10).map(function(x){
+    return el("div",{className:"row"},[el("div",{},[el("div",{style:{fontSize:"12px",fontWeight:"600"}},x.n+" ×"+x.q),el("div",{className:"muted"},x.d+" · "+T("ашиг ","пайда ")+R((x.p-x.c)*x.q))]),
+      el("div",{style:{display:"flex",alignItems:"center"}},[el("b",{style:{fontSize:"12px",color:"#22c55e"}},R(x.p*x.q)),
+        el("button",{className:"xbtn",onClick:function(){B.sales=B.sales.filter(function(y){return y.id!==x.id});persist();render()}},"✕")])])}))))}
+  else n.push(el("div",{className:"muted",style:{textAlign:"center",padding:"8px"}},T("Борлуулалт нэмээд ашгаа харна уу","Сатылым қосып, пайдаңызды көріңіз")));
+  return n;
+}
+function sheet(title,fields,onSave){
+  var bg=el("div",{className:"modal-bg",style:{alignItems:"flex-end",padding:"0"}}),ins={};
+  var rows=fields.map(function(f){
+    var i=f.sel?el("select",{className:"inp"},f.sel.map(function(o){var op=el("option",{value:o[0]},o[1]);if(String(o[0])===String(f.val))op.setAttribute("selected","selected");return op})):el("input",{type:f.date?"date":"text",inputmode:f.num?"numeric":(f.dec?"decimal":"text"),className:"inp"+(f.num?" big":""),placeholder:f.ph||"",value:f.num?fmtN(f.val):(f.val==null?"":String(f.val))});
+    if(f.num)i.addEventListener("input",function(){i.value=fmtN(i.value)});
+    ins[f.k]=i;return el("div",{style:{marginBottom:"10px"}},[el("div",{className:"muted",style:{marginBottom:"4px"}},f.label),i]);
+  });
+  function close(){if(bg.parentNode)document.body.removeChild(bg)}
+  bg.addEventListener("pointerdown",function(e){if(e.target===bg)close()});
+  var go=function(){var o={};fields.forEach(function(f){var v=ins[f.k].value;o[f.k]=f.num?(parseFloat(v.replace(/\D/g,""))||0):(f.dec?(parseFloat(v.replace(",","."))||0):v.trim())});close();onSave(o)};
+  bg.appendChild(card([el("div",{style:{fontSize:"15px",fontWeight:"800",marginBottom:"12px"}},title)].concat(rows,[el("div",{style:{display:"flex",gap:"8px"}},[btn(T("Болих","Бас тарту"),"",close,{background:"rgba(255,255,255,.08)",flex:"1"}),btn("✓ "+T("Хадгалах","Сақтау"),"btn-acc",go,{flex:"1"})])]),{width:"100%",maxWidth:"480px",borderRadius:"22px 22px 0 0",paddingBottom:"calc(18px + env(safe-area-inset-bottom))"}));
+  document.body.appendChild(bg);setTimeout(function(){ins[fields[0].k].focus()},60);
+}
+function addItem(kind,it){
+  var d=kind==="debts",ed=!!it;
+  var f=[{k:"n",label:T("Нэр","Атауы"),ph:d?"Несие, ипотека...":"Депозит, үй, көлік...",val:ed?it.n:""},{k:"v",num:1,label:T("Дүн (₮)","Сома (₮)"),val:ed?it.v:""}];
+  if(d)f.push({k:"r",dec:1,label:T("Жилийн хүү %","Жылдық пайыз %"),ph:"0",val:ed?it.r:""});
+  sheet((ed?"✎ ":"＋ ")+(d?T("Өр","Қарыз"):T("Хөрөнгө","Актив")),f,function(o){if(!o.n||o.v<=0)return;if(ed){it.n=o.n;it.v=o.v;if(d)it.r=o.r}else{var x={id:Date.now(),n:o.n,v:o.v};if(d)x.r=o.r;S[kind].push(x)}persist();render()});
+}
+function goalSheet(i){
+  var g=i>=0?S.goals[i]:null;
+  sheet(g?"✎ "+g.n:"🎯 "+T("Шинэ зорилго","Жаңа мақсат"),[{k:"n",label:T("Нэр","Атауы"),val:g?g.n:"",ph:"Үй, көлік, саяхат"},{k:"t",num:1,label:T("Зорилго дүн (₮)","Қанша керек (₮)"),val:g?g.t:""},{k:"c",num:1,label:T("Хуримтлагдсан (₮)","Жиналды (₮)"),val:g?g.c:""}],function(o){if(!o.n||o.t<=0)return;if(g){g.n=o.n;g.t=o.t;g.c=o.c}else S.goals.push({n:o.n,t:o.t,c:o.c});persist();render()});
+}
+function sparkline(vals,w,h,col){col=col||"#17120a";
+  var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.style.cssText="width:100%;height:"+h+"px;display:block;margin-top:6px";
+  var mx=Math.max.apply(null,vals.concat([1])),mn=Math.min.apply(null,vals.concat([0])),r=(mx-mn)||1;
+  var pts=vals.map(function(v,i){return[i/(Math.max(vals.length-1,1))*w,h-6-((v-mn)/r)*(h-14)]});
+  var d="M"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L");
+  var a=document.createElementNS(ns,"path");a.setAttribute("d",d+" L"+w+","+h+" L0,"+h+" Z");a.setAttribute("fill",col+"22");svg.appendChild(a);
+  var l=document.createElementNS(ns,"path");l.setAttribute("d",d);l.setAttribute("fill","none");l.setAttribute("stroke",col);l.setAttribute("stroke-width","2");l.setAttribute("stroke-linecap","round");svg.appendChild(l);
+  return svg;
+}
+function render(){
+  var app=document.getElementById("app");
+  app.innerHTML="";
+  var node;
+  if(S.scr==="welcome") node=renderWelcome();
+  else if(S.scr==="login") node=renderLogin();
+  else node=renderApp();
+  app.appendChild(node);
+}
+
+// ═══════════════════════════════════════════════════════
+// XLSX LOAD
+// ═══════════════════════════════════════════════════════
+try{var _u=localStorage.getItem("ad_sess"),_us=getUsers();if(_u&&_us[_u])Object.assign(S,userState(_u,_us[_u]),{scr:"app"})}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{window.__mk=JSON.parse(localStorage.getItem("ad_mkt")||"null")}catch(e){}
+var xlsxScript=document.createElement("script");
+xlsxScript.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+xlsxScript.onload=function(){render();};
+xlsxScript.onerror=function(){render();};
+document.head.appendChild(xlsxScript);
+</script>
+</body>
+</html>
